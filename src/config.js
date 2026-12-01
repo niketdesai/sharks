@@ -11,7 +11,7 @@ export const PROJECT = {
   description: "San Jose Sharks roster and contract timeline — the Celebrini era window",
   entity: "ENDD I, LLC",
   passcode: "sharks",
-  version: "v1.0.0-261130",
+  version: "v2.0.0-261201",
   accent: "#008C96",
   accentName: "teal",
   repoName: "sharks",
