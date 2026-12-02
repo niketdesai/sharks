@@ -8,10 +8,10 @@
 export const PROJECT = {
   code: "P071",
   name: "Sharks Personnel Model",
-  description: "San Jose Sharks roster and contract timeline — the Celebrini era window",
+  description: "Sharks roster, contracts, cap and pipeline — the Celebrini window, 26-27 through 31-32",
   entity: "ENDD I, LLC",
   passcode: "sharks",
-  version: "v2.0.0-261201",
+  version: "v3.0.0-261201",
   accent: "#008C96",
   accentName: "teal",
   repoName: "sharks",

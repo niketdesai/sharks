@@ -1,85 +1,49 @@
 /**
- * NND Project Theme Tokens
+ * Design tokens. Dark NND base + P071 status palette.
  *
- * Centralized design values. Import T everywhere, use T.c.accent for the
- * project-specific color. Change the accent in config.js — it flows here.
- *
- * The background/text scale is invariant across all NND projects.
- * Only the accent color changes per project.
+ * Status palette validated with the dataviz validator against #0d0d0d (dark):
+ * all-pairs CVD ΔE ≥ 10.4, normal-vision ΔE ≥ 15.4. Secondary encodings
+ * (R/U letters, dashed bars, italic projections) back up color everywhere.
  */
-
 import { PROJECT } from "../config.js";
 
 export const T = {
   fonts: {
-    mono: "'JetBrains Mono', monospace",
-    sans: "'DM Sans', sans-serif",
+    mono: "'JetBrains Mono', ui-monospace, monospace",
+    sans: "'DM Sans', system-ui, sans-serif",
   },
   c: {
-    // Backgrounds (darkest to lightest)
-    bg0: "#0a0a0a",
-    bg1: "#0d0d0d",
-    bg2: "#111111",
-    bg3: "#151515",
-    bg4: "#1a1a1a",
-    bg5: "#1f1f1f",
-    bg6: "#252525",
-    // Text (lightest to darkest)
-    t0: "#f0ede5",
-    t1: "#e0ddd5",
-    t2: "#cccccc",
-    t3: "#999999",
-    t4: "#888888",
-    t5: "#666666",
-    t6: "#555555",
-    t7: "#444444",
-    t8: "#333333",
-    t9: "#2a2a2a",
-    // Project accent (from config.js)
+    bg0: "#08090a", bg1: "#0d0e10", bg2: "#121417", bg3: "#171a1e", bg4: "#1e2126", bg5: "#272b31", bg6: "#323740",
+    t0: "#f3f0e8", t1: "#e4e1d9", t2: "#c4c1ba", t3: "#a19e98", t4: "#86837e", t5: "#6d6a66", t6: "#575551", t7: "#45433f", t8: "#33322f",
     accent: PROJECT.accent,
-    // Semantic
-    success: "#5a9e6f",
-    warning: "#b8a44e",
-    danger: "#b85c5c",
-    info: "#5B8BA0",
+    teal: "#3FC1B7",
+    danger: "#E0614A", warn: "#E9A23B", ok: "#5FB37E", info: "#6D93D6",
   },
-  r: { sm: 3, md: 6, lg: 8, xl: 12 },
-  s: { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24, x3: 28, x4: 40 },
+  status: {
+    e:  "#3FC1B7", // ELC
+    x:  "#4D74C9", // Signed
+    lr: "#E9A23B", // Expiring RFA
+    lu: "#E0614A", // Expiring UFA
+    r:  "#A98AF0", // Projected
+    f:  "#575551", // Open slot
+    n:  "#E0614A", // No contract (error)
+  },
+  role: {
+    C:   { fg: "#0d0e10", bg: "#f3f0e8" },
+    A:   { fg: "#f3f0e8", bg: "transparent", border: "#86837e" },
+    PP1: { fg: "#E9A23B" }, PP2: { fg: "#c9a46a" },
+    PK1: { fg: "#7FA0E0" }, PK2: { fg: "#6f82a8" },
+  },
+  r: { sm: 3, md: 6, lg: 10 },
 };
 
-/**
- * Style factory functions — generate inline style objects consistently.
- *
- * Usage:
- *   <span style={st.mono(11, T.c.t5)}>LABEL</span>
- *   <p style={st.sans(14, T.c.t1)}>Body text</p>
- */
 export const st = {
-  mono: (size = 12, color = T.c.t3, extra = {}) => ({
-    fontFamily: T.fonts.mono,
-    fontSize: size,
-    color,
-    letterSpacing: "0.03em",
-    ...extra,
-  }),
-  sans: (size = 14, color = T.c.t1, extra = {}) => ({
-    fontFamily: T.fonts.sans,
-    fontSize: size,
-    color,
-    lineHeight: 1.5,
-    ...extra,
-  }),
+  mono: (size = 12, color = T.c.t3, extra = {}) => ({ fontFamily: T.fonts.mono, fontSize: size, color, letterSpacing: "0.02em", fontVariantNumeric: "tabular-nums", ...extra }),
+  sans: (size = 14, color = T.c.t1, extra = {}) => ({ fontFamily: T.fonts.sans, fontSize: size, color, lineHeight: 1.45, ...extra }),
+  label: (color = T.c.t5) => ({ fontFamily: T.fonts.mono, fontSize: 9, color, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 600 }),
 };
 
-/**
- * Merge style objects (shorthand for {...a, ...b}).
- */
-export const sx = (...styles) => Object.assign({}, ...styles);
-
-/**
- * Google Fonts CSS import string (for injection into <style> tags).
- * Typically not needed — fonts are loaded in index.html.
- */
-export const FONTS_CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap');
-`;
+export const hexA = (hex, a) => {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+};

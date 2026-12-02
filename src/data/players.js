@@ -1,356 +1,311 @@
 /**
- * Player Database — P071 Source of Truth
- * All contracts verified Spotrac/PuckPedia/CapWages · Nov 30 2026
+ * Player database — identity, contracts, projections.
  *
- * Contract auto-derives status per year:
- *   - Within term → "e" (ELC) or "x" (signed)
- *   - Final year + RFA → "lr"
- *   - Final year + UFA → "lu"
- *   - Beyond term → "r" (projected, with projectedAAV)
+ * Money in $M (exact, e.g. 0.975). Seasons are start years (2026 = 26-27).
+ * contracts[]: signed deals only. { type, start, end, aav, expiry: "RFA"|"UFA", ... }
+ *   `start` is the first season the deal covers inside or before the model.
+ * proj[]: model projections for seasons after the last signed deal.
+ *   { start, years, aav, basis } — always shown as Projected, never as fact.
+ * born: ISO date, or null when no source confirmed it (age then shows blank).
+ * src: source ids from meta.js backing identity + contract.
  *
- * Roster placement is in roster.js — this file is ONLY identity + contract.
+ * Line placement lives in plan.js. Special-team and leadership tags live in roles.js.
  */
 
-// Every player who appears in any year of the model
-const DB = {
-  // ══════════ CORE FORWARDS ══════════
+const P = {
+  // ───────────── FORWARDS ─────────────
   celebrini: {
-    name: "Macklin Celebrini", born: "2006-06-13", pos: "C",
-    tags: ["C","PP1","GOAT"],
+    name: "Macklin Celebrini", born: "2006-06-13", pos: "C", shoots: "L", group: "nhl",
+    draft: "2024 · R1 #1",
     contracts: [
-      { type: "ELC", aav: 1.0, start: "24-25", end: "26-27", fa: "RFA" },
-      { type: "Ext", aav: 18.8, start: "27-28", end: "31-32", fa: "UFA",
-        source: "https://www.spotrac.com/nhl/san-jose-sharks/macklin-celebrini-109920",
-        note: "5yr/$94M. NHL highest AAV. Signed Jul 29, 2026." },
+      { type: "ELC", start: 2024, end: 2026, aav: 0.975, expiry: "RFA", note: "Up to $3.5M performance bonuses." },
+      { type: "EXT", start: 2027, end: 2031, aav: 18.8, expiry: "UFA", signed: "2026-07-29",
+        note: "5yr/$94M. $19.85M signing bonus in years 1–2. NMC in year 5." },
     ],
-    acquired: "Draft: #1 overall, 2024",
-    ceiling: "Franchise C", floor: "Star C",
+    src: ["hrRoster", "capwagesCelebrini", "espnCelebrini", "tsnCelebrini"],
   },
   smith: {
-    name: "Will Smith", born: "2005-03-17", pos: "RW",
-    tags: ["PP1"],
+    name: "Will Smith", born: "2005-03-17", pos: "RW", shoots: "R", group: "nhl",
+    draft: "2023 · R1 #4",
     contracts: [
-      { type: "ELC", aav: 1.0, start: "24-25", end: "26-27", fa: "RFA" },
+      { type: "ELC", start: 2024, end: 2026, aav: 0.95, expiry: "RFA", note: "Up to $3.2M performance bonuses." },
     ],
-    projectedAAV: 9.0, projectedTerm: 4,
-    acquired: "Draft: #4 overall, 2023",
-    ceiling: "Star W", floor: "Top-6 W",
-    note: "NOT yet extended. Betting on himself. 59pts (24G) in 25-26.",
+    proj: [ { start: 2027, years: 7, aav: 13.0, basis: "Fantilli $13.75M×6, Gauthier $13.5M×6. Pagnotta: >$10M. 7yr is now his max term." } ],
+    note: "Unsigned past ELC. Missed the 8-year window (Sept 15, 2026). Talks 'very loose' per Pagnotta (Oct 14).",
+    src: ["hrRoster", "capwagesSmith", "cbsSmith", "fourthSmith"],
   },
   misa: {
-    name: "Michael Misa", born: "2007-02-07", pos: "C",
-    tags: ["PP2"],
-    contracts: [
-      { type: "ELC", aav: 1.0, start: "25-26", end: "27-28", fa: "RFA" },
-    ],
-    projectedAAV: 8.0, projectedTerm: 5,
-    acquired: "Draft: #2 overall, 2025",
-    ceiling: "Star C", floor: "2C",
+    name: "Michael Misa", born: "2007-02-16", pos: "C", shoots: "L", group: "nhl",
+    draft: "2025 · R1 #2",
+    contracts: [ { type: "ELC", start: 2025, end: 2027, aav: 0.98625, expiry: "RFA", note: "Up to $3.25M bonuses. Waiver-exempt." } ],
+    proj: [ { start: 2028, years: 7, aav: 12.0, basis: "Fantilli/Gauthier band, discounted until production is established." } ],
+    src: ["hrRoster", "capwages"],
   },
   stenberg: {
-    name: "Ivar Stenberg", born: "2007-09-30", pos: "LW",
-    tags: ["PP2"],
-    contracts: [
-      { type: "ELC", aav: 1.1, start: "26-27", end: "28-29", fa: "RFA" },
-    ],
-    projectedAAV: 5.0, projectedTerm: 4,
-    acquired: "Draft: #2 overall, 2026",
-    ceiling: "Top-6 LW", floor: "Middle-6 W",
-    note: "29GP 9G/9A through Nov 2026. Lives with Joe Thornton.",
+    name: "Ivar Stenberg", born: "2007-09-30", pos: "LW", shoots: "L", group: "nhl",
+    draft: "2026 · R1 #2",
+    contracts: [ { type: "ELC", start: 2026, end: 2028, aav: 1.075, expiry: "RFA", signed: "2026-07-02", note: "Up to $3.25M bonuses. Cap hit sits above the posted 2026 ELC max ($1M) — unresolved." } ],
+    proj: [ { start: 2029, years: 7, aav: 11.0, basis: "Top-2 pick on PP1 as a rookie. Carlsson $18M, Fantilli $13.75M set the ceiling." } ],
+    src: ["hrRoster", "puckpedia", "capwages"],
   },
   chernyshov: {
-    name: "Igor Chernyshov", born: "2005-04-07", pos: "LW",
-    tags: ["PK1"],
-    contracts: [
-      { type: "ELC", aav: 0.9, start: "25-26", end: "27-28", fa: "RFA" },
-    ],
-    projectedAAV: 4.0, projectedTerm: 5, projectedTags: ["PP1"],
-    acquired: "Draft: #33, 2024",
-    ceiling: "Top-6 scoring W", floor: "Middle-6 W",
-    note: "6'3 power forward. NOT on PK despite tag — PK1 is Niket's model designation. PP1 starts with ext.",
+    name: "Igor Chernyshov", born: "2005-11-30", pos: "LW", shoots: "R", group: "nhl", injury: "IR since Oct 28",
+    draft: "2024 · R2 #33",
+    contracts: [ { type: "ELC", start: 2025, end: 2027, aav: 0.945417, expiry: "RFA", signed: "2024-07-31", note: "3yr/$2.925M. Slid in 2024-25." } ],
+    proj: [ { start: 2028, years: 5, aav: 4.0, basis: "Graf $4.25M is the in-house middle-six anchor." } ],
+    src: ["hrRoster", "capwagesCherny"],
   },
   graf: {
-    name: "Collin Graf", born: "2002-09-15", pos: "RW",
-    tags: ["PK1"],
-    contracts: [
-      { type: "Signed", aav: 4.25, start: "26-27", end: "28-29", fa: "RFA",
-        source: "https://puckpedia.com/player/collin-graf",
-        note: "3yr/$12.75M. Signed summer 2026." },
-    ],
-    projectedAAV: 5.0, projectedTerm: 4,
-    acquired: "Draft: #52, 2022. Graduated 25-26.",
-    ceiling: "Top-6 two-way W", floor: "3W",
+    name: "Collin Graf", born: "2002-09-21", pos: "RW", shoots: "R", group: "nhl",
+    contracts: [ { type: "STD", start: 2026, end: 2028, aav: 4.25, expiry: "RFA", signed: "2026-07-31", note: "3yr/$12.75M." } ],
+    proj: [ { start: 2029, years: 4, aav: 5.0, basis: "Middle-six RFA raise." } ],
+    src: ["hrRoster", "capwages"],
   },
   marchment: {
-    name: "Mason Marchment", born: "1995-02-18", pos: "LW",
-    tags: [],
-    contracts: [
-      { type: "Signed", aav: 6.75, start: "26-27", end: "30-31", fa: "UFA",
-        source: "https://puckpedia.com/player/mason-marchment",
-        note: "5yr/$33.75M. Signed Jul 1, 2026 FA." },
-    ],
-    acquired: "Free Agency, Jul 2026",
-    ceiling: "2LW", floor: "3LW",
-  },
-  // ══════════ VETERAN FORWARDS ══════════
-  wennberg: {
-    name: "Alex Wennberg", born: "1994-09-22", pos: "C",
-    tags: ["A","PK1"],
-    contracts: [
-      { type: "Signed", aav: 6.0, start: "26-27", end: "28-29", fa: "UFA",
-        note: "3yr/$18M ext signed Jan 2026." },
-    ],
-    acquired: "Free Agency, 2024",
-    ceiling: "2C", floor: "3C",
+    name: "Mason Marchment", born: "1995-06-18", pos: "LW", shoots: "L", group: "nhl",
+    acquired: "UFA signing, Jul 1, 2026",
+    contracts: [ { type: "STD", start: 2026, end: 2030, aav: 6.75, expiry: "UFA", signed: "2026-07-01",
+      note: "5yr/$33.75M. Full NTC through 27-28; M-NTC 16/13/13 teams after." } ],
+    src: ["hrRoster", "nhlMarchment", "nbcFA", "capwages"],
   },
   toffoli: {
-    name: "Tyler Toffoli", born: "1992-04-24", pos: "RW",
-    tags: ["A","PP1"],
-    contracts: [
-      { type: "Signed", aav: 6.0, start: "25-26", end: "27-28", fa: "UFA" },
-    ],
-    acquired: "Trade from CGY, 2024",
+    name: "Tyler Toffoli", born: "1992-04-24", pos: "RW", shoots: "R", group: "nhl",
+    contracts: [ { type: "STD", start: 2024, end: 2027, aav: 6.0, expiry: "UFA", note: "NTC." } ],
+    src: ["hrRoster", "capwages"],
+  },
+  wennberg: {
+    name: "Alexander Wennberg", born: "1994-09-22", pos: "C", shoots: "L", group: "nhl",
+    contracts: [ { type: "EXT", start: 2026, end: 2028, aav: 6.0, expiry: "UFA", signed: "2026-01-04",
+      note: "Full NTC to Jun 30, 2028; 12-team M-NTC in 28-29." } ],
+    src: ["hrRoster", "capwages"],
   },
   sherwood: {
-    name: "Kiefer Sherwood", born: "1995-03-18", pos: "LW",
-    tags: ["PK2"],
-    contracts: [
-      { type: "Signed", aav: 5.75, start: "26-27", end: "30-31", fa: "UFA",
-        note: "5yr/$28.75M ext signed Mar 2026." },
-    ],
-    acquired: "Free Agency, 2024",
-    note: "Currently on IR (26-27).",
+    name: "Kiefer Sherwood", born: "1995-03-31", pos: "LW", shoots: "R", group: "nhl", injury: "IR",
+    acquired: "Trade from VAN, Jan 19, 2026 (2027 2nd)",
+    contracts: [ { type: "EXT", start: 2026, end: 2030, aav: 5.75, expiry: "UFA",
+      note: "5yr/$28.75M. Full NTC 26-27; M-NTC 16/13/10/5 after." } ],
+    src: ["hrRoster", "capwages", "spotracDraft"],
   },
   goodrow: {
-    name: "Barclay Goodrow", born: "1993-02-26", pos: "LW",
-    tags: ["A","PK2"],
-    contracts: [
-      { type: "Signed", aav: 3.64, start: "25-26", end: "26-27", fa: "UFA" },
-    ],
-    acquired: "Trade, 2024",
+    name: "Barclay Goodrow", born: "1993-02-26", pos: "LW", shoots: "L", group: "nhl",
+    acquired: "Waiver claim",
+    contracts: [ { type: "STD", start: 2021, end: 2026, aav: 3.641667, expiry: "UFA", note: "15-team M-NTC." } ],
+    src: ["hrRoster", "capwages"],
   },
   ostapchuk: {
-    name: "Zack Ostapchuk", born: "2003-09-02", pos: "C",
-    tags: [],
-    contracts: [
-      { type: "Signed", aav: 2.35, start: "26-27", end: "29-30", fa: "UFA",
-        note: "4yr/$9.4M. Signed 2026." },
-    ],
-    acquired: "Trade from OTT, 2024",
+    name: "Zack Ostapchuk", born: "2003-05-29", pos: "C", shoots: "L", group: "nhl",
+    contracts: [ { type: "STD", start: 2026, end: 2029, aav: 2.35, expiry: "UFA", signed: "2026-06-27" } ],
+    src: ["hrRoster", "capwages"],
   },
   gaudette: {
-    name: "Adam Gaudette", born: "1996-10-07", pos: "RW",
-    tags: [],
-    contracts: [
-      { type: "Signed", aav: 2.0, start: "25-26", end: "26-27", fa: "UFA" },
-    ],
-    acquired: "Free Agency, 2025",
+    name: "Adam Gaudette", born: "1996-10-03", pos: "RW", shoots: "R", group: "nhl",
+    contracts: [ { type: "STD", start: 2025, end: 2026, aav: 2.0, expiry: "UFA" } ],
+    src: ["hrRoster", "capwages"],
   },
   dellandrea: {
-    name: "Ty Dellandrea", born: "2000-07-21", pos: "C",
-    tags: [],
-    contracts: [
-      { type: "Signed", aav: 1.625, start: "26-27", end: "27-28", fa: "UFA" },
-    ],
-    acquired: "Free Agency, 2025",
+    name: "Ty Dellandrea", born: "2000-07-21", pos: "C", shoots: "R", group: "nhl",
+    contracts: [ { type: "STD", start: 2026, end: 2027, aav: 1.625, expiry: "UFA" } ],
+    src: ["hrRoster", "capwages"],
   },
-  musty: {
-    name: "Quentin Musty", born: "2005-07-09", pos: "RW",
-    tags: [],
-    contracts: [
-      { type: "ELC", aav: 0.9, start: "28-29", end: "30-31", fa: "RFA",
-        note: "Projected ELC start. AHL development 26-27, 27-28." },
-    ],
-    projectedAAV: 3.5, projectedTerm: 3,
-    acquired: "Draft: #7, 2023",
-    ceiling: "Top-6 scoring W", floor: "3W",
+  lund: {
+    name: "Cam Lund", born: "2004-06-07", pos: "C", shoots: "R", group: "nhl",
+    draft: "2022 · R2",
+    contracts: [ { type: "ELC", start: 2024, end: 2026, aav: 0.941667, expiry: "RFA", note: "Games-played bonus." } ],
+    proj: [ { start: 2027, years: 2, aav: 1.0, basis: "Depth RFA near league minimum." } ],
+    src: ["hrRoster", "capwages"],
   },
-  // ══════════ DEFENSE ══════════
-  dickinson: {
-    name: "Sam Dickinson", born: "2005-06-02", pos: "LD",
-    tags: ["PP2"], projectedTags: ["PP1"],
-    contracts: [
-      { type: "ELC", aav: 0.9, start: "25-26", end: "27-28", fa: "RFA" },
-    ],
-    projectedAAV: 8.0, projectedTerm: 6,
-    acquired: "Draft: #11, 2024",
-    ceiling: "Franchise D", floor: "Top-pair D",
-    note: "PP2 now, PP1 from 27-28 when elevated. 2025 CHL Defenseman of the Year.",
+  couture: {
+    name: "Logan Couture", born: null, pos: "C", shoots: "L", group: "nhl", injury: "IR — career over",
+    contracts: [ { type: "STD", start: 2019, end: 2026, aav: 8.0, expiry: "UFA", note: "Live contract on IR; counts against the cap. 3-team M-NTC." } ],
+    src: ["capwages", "nhlCouture"],
+  },
+
+  // ───────────── DEFENSE ─────────────
+  nurse: {
+    name: "Darnell Nurse", born: "1995-02-04", pos: "LD", shoots: "L", group: "nhl",
+    acquired: "Trade from EDM, Jul 1, 2026 (Mukhamadullin, Sharp). No retention.",
+    contracts: [ { type: "STD", start: 2022, end: 2029, aav: 9.25, expiry: "UFA", note: "Year 5 of 8. NMC; 10-team trade list from Jun 1, 2027." } ],
+    src: ["hrRoster", "capwages", "ginohardNurse", "nbcFA"],
   },
   trouba: {
-    name: "Jacob Trouba", born: "1994-02-26", pos: "RD",
-    tags: [],
-    contracts: [
-      { type: "Signed", aav: 8.25, start: "26-27", end: "29-30", fa: "UFA",
-        source: "https://puckpedia.com/player/jacob-trouba",
-        note: "4yr/$33M. Signed Jul 1, 2026." },
-    ],
-    acquired: "Free Agency, Jul 2026",
-  },
-  nurse: {
-    name: "Darnell Nurse", born: "1995-02-04", pos: "LD",
-    tags: [],
-    contracts: [
-      { type: "Signed", aav: 9.25, start: "26-27", end: "29-30", fa: "UFA",
-        source: "https://puckpedia.com/player/darnell-nurse",
-        note: "Acquired from EDM Jul 1, 2026 for Mukhamadullin + Sharp." },
-    ],
-    acquired: "Trade from EDM, Jul 2026",
+    name: "Jacob Trouba", born: "1994-02-26", pos: "RD", shoots: "R", group: "nhl",
+    acquired: "UFA signing, Jul 1, 2026",
+    contracts: [ { type: "STD", start: 2026, end: 2029, aav: 8.25, expiry: "UFA", signed: "2026-07-01",
+      note: "4yr/$33M. NTC through 27-28; M-NTC 16 then 12 teams." } ],
+    src: ["hrRoster", "capwages", "nbcFA", "wikiTrouba"],
   },
   orlov: {
-    name: "Dmitry Orlov", born: "1991-07-23", pos: "RD",
-    tags: ["PP1"],
-    contracts: [
-      { type: "Signed", aav: 6.5, start: "25-26", end: "26-27", fa: "UFA" },
-    ],
-    acquired: "Free Agency, 2024",
+    name: "Dmitry Orlov", born: "1991-07-23", pos: "LD", shoots: "L", group: "nhl",
+    contracts: [ { type: "STD", start: 2025, end: 2026, aav: 6.5, expiry: "UFA", note: "15-team M-NTC." } ],
+    src: ["hrRoster", "capwages"],
   },
   kesselring: {
-    name: "Michael Kesselring", born: "1999-07-15", pos: "RD",
-    tags: [],
-    contracts: [
-      { type: "Signed", aav: 4.5, start: "26-27", end: "28-29", fa: "UFA",
-        note: "3yr/$13.5M. Acquired from BUF Jul 2026." },
-    ],
-    acquired: "Trade from BUF, Jul 2026",
+    name: "Michael Kesselring", born: "2000-01-13", pos: "RD", shoots: "R", group: "nhl",
+    acquired: "Trade from BUF, Jun 17, 2026 (with #27, for #20)",
+    contracts: [ { type: "STD", start: 2026, end: 2028, aav: 4.5, expiry: "UFA", note: "3yr/$13.5M." } ],
+    src: ["hrRoster", "capwages", "nhlKesselring"],
   },
-  cagnoni: {
-    name: "Luca Cagnoni", born: "2003-04-14", pos: "LD",
-    tags: [],
-    contracts: [
-      { type: "ELC", aav: 0.9, start: "25-26", end: "27-28", fa: "RFA" },
-    ],
-    projectedAAV: 2.5, projectedTerm: 3,
-    acquired: "Draft: #123, 2023",
-    ceiling: "Top-4 PMD", floor: "AHL",
-    note: "5'9. Polarizing. 16G/52P AHL rookie yr. 20GP NHL.",
+  dickinson: {
+    name: "Sam Dickinson", born: "2006-06-07", pos: "LD", shoots: "L", group: "nhl",
+    draft: "2024 · R1 #11",
+    contracts: [ { type: "ELC", start: 2025, end: 2027, aav: 0.95375, expiry: "RFA", note: "Slid. Up to $800K bonuses." } ],
+    proj: [ { start: 2028, years: 7, aav: 8.0, basis: "Mintyukov $7.2M×5, Hutson $8.85M×8, Edvinsson $9.5M offer sheet." } ],
+    note: "Not in the Nov 30 DFO lineup; ran PP1 at the Nov 13 practice.",
+    src: ["hrRoster", "capwages"],
   },
   pohlkamp: {
-    name: "Eric Pohlkamp", born: "2004-03-11", pos: "RD",
-    tags: ["PP2"],
-    contracts: [
-      { type: "ELC", aav: 1.05, start: "26-27", end: "27-28", fa: "RFA",
-        source: "https://www.spotrac.com/nhl/san-jose-sharks/contracts",
-        note: "2yr/$2.1M. Signed from Denver 2026." },
-    ],
-    projectedAAV: 2.5, projectedTerm: 3,
-    acquired: "Draft: #52, 2022. Signed from NCAA 2026.",
-    ceiling: "Top-4 RHD", floor: "3D",
-    note: "'Baby Orlov' comp. Right shot — rare in pool.",
+    name: "Eric Pohlkamp", born: "2004-03-23", pos: "RD", shoots: "R", group: "nhl",
+    contracts: [ { type: "ELC", start: 2026, end: 2027, aav: 1.05, expiry: "RFA", note: "2yr ELC. Up to $450K bonuses." } ],
+    proj: [ { start: 2028, years: 3, aav: 2.5, basis: "Bridge for a third-pair RD." }, { start: 2031, years: 3, aav: 3.5, basis: "Second deal." } ],
+    src: ["hrRoster", "capwages"],
   },
-  // ══════════ GOALIES ══════════
+  cagnoni: {
+    name: "Luca Cagnoni", born: "2004-12-21", pos: "LD", shoots: "L", group: "nhl",
+    contracts: [ { type: "ELC", start: 2024, end: 2026, aav: 0.92, expiry: "RFA" } ],
+    proj: [ { start: 2027, years: 2, aav: 1.0, basis: "Depth RFA near league minimum." } ],
+    note: "NHL per CapWages; assigned to AHL Oct 28 per CBS.",
+    src: ["hrRoster", "capwages", "cbsTx"],
+  },
+  allan: {
+    name: "Nolan Allan", born: "2003-04-28", pos: "LD", shoots: "L", group: "nhl",
+    acquired: "Trade from CHI, Jan 8, 2026",
+    contracts: [ { type: "STD", start: 2026, end: 2027, aav: 0.875, expiry: "RFA" } ],
+    proj: [ { start: 2028, years: 2, aav: 1.0, basis: "Depth RFA." }, { start: 2030, years: 2, aav: 1.5, basis: "Depth re-sign." } ],
+    src: ["hrRoster", "capwages"],
+  },
+
+  // ───────────── GOALIES ─────────────
   askarov: {
-    name: "Yaroslav Askarov", born: "2002-06-16", pos: "G",
-    tags: [],
-    contracts: [
-      { type: "Signed", aav: 2.0, start: "25-26", end: "26-27", fa: "RFA" },
+    name: "Yaroslav Askarov", born: "2002-06-16", pos: "G", shoots: "L", group: "nhl",
+    contracts: [ { type: "STD", start: 2025, end: 2026, aav: 2.0, expiry: "RFA", note: "2yr bridge." } ],
+    proj: [
+      { start: 2027, years: 3, aav: 5.0, basis: "Bridge. .889 sv% through Nov 25 argues bridge ($4–5.5M)." },
+      { start: 2030, years: 5, aav: 7.5, basis: "Long-term starter. Dustin Wolf $7.5M×7." },
     ],
-    projectedAAV: 5.0, projectedTerm: 4,
-    acquired: "Trade from NSH, Aug 2024",
-    ceiling: "Franchise G", floor: "Starter",
+    src: ["hrRoster", "capwagesAskarov"],
   },
   nedeljkovic: {
-    name: "Alex Nedeljkovic", born: "1996-01-04", pos: "G",
-    tags: [],
-    contracts: [
-      { type: "Signed", aav: 3.0, start: "26-27", end: "27-28", fa: "UFA",
-        note: "2yr/$6M ext signed Mar 2026." },
-    ],
-    acquired: "Trade, 2024",
+    name: "Alex Nedeljkovic", born: "1996-01-07", pos: "G", shoots: "L", group: "nhl",
+    contracts: [ { type: "STD", start: 2026, end: 2027, aav: 3.0, expiry: "UFA" } ],
+    src: ["hrRoster", "capwages"],
   },
-  comrie: {
-    name: "Eric Comrie", born: "1995-07-06", pos: "G",
-    tags: [],
-    contracts: [
-      { type: "Signed", aav: 1.15, start: "26-27", end: "27-28", fa: "UFA",
-        note: "2yr/$2.3M. Signed Jul 2026." },
-    ],
-    acquired: "Free Agency, Jul 2026",
+
+  // ───────────── PROSPECTS (signed, in the system) ─────────────
+  musty: {
+    name: "Quentin Musty", born: "2005-07-06", pos: "LW", shoots: "L", group: "prospect", injury: "IR (AHL)",
+    draft: "2023 · R1", team: "San Jose (AHL)", epRank: 158,
+    contracts: [ { type: "ELC", start: 2025, end: 2027, aav: 0.909167, expiry: "RFA" } ],
+    proj: [ { start: 2028, years: 2, aav: 1.5, basis: "Bridge." }, { start: 2030, years: 4, aav: 4.0, basis: "Top-six RW if he earns L2." } ],
+    note: "45 pts in 61 AHL GP last season.",
+    src: ["hrRoster", "capwages", "epRanks"],
+  },
+  bystedt: {
+    name: "Filip Bystedt", born: "2004-02-04", pos: "C", shoots: "L", group: "prospect",
+    draft: "2022 · R1 #27", team: "San Jose (AHL)", epRank: 148,
+    contracts: [ { type: "ELC", start: 2024, end: 2026, aav: 0.918333, expiry: "RFA" } ],
+    note: "5 NHL GP this season, 0 points.",
+    src: ["wikiBystedt", "capwages", "epRanks"],
+  },
+  havelid: {
+    name: "Mattias Hävelid", born: "2004-01-01", pos: "RD", shoots: "R", group: "prospect",
+    draft: "2022 · R2 #45", team: "San Jose (AHL)",
+    contracts: [ { type: "ELC", start: 2025, end: 2027, aav: 0.9525, expiry: "RFA" } ],
+    src: ["wikiHavelid", "capwages"],
+  },
+  sahlinwallenius: {
+    name: "Leo Sahlin Wallenius", born: "2006-04-10", pos: "LD", shoots: "L", group: "prospect",
+    draft: "2024 · R2", team: "Minors", epRank: 194,
+    contracts: [ { type: "ELC", start: 2026, end: 2028, aav: 0.965, expiry: "RFA", signed: "2025-04-18" } ],
+    proj: [ { start: 2029, years: 3, aav: 1.5, basis: "Third-pair LD." } ],
+    src: ["wikiLSW", "capwages", "epRanks"],
+  },
+  gasseau: {
+    name: "Andre Gasseau", born: null, pos: "C", shoots: null, group: "prospect", team: "San Jose (AHL)",
+    contracts: [ { type: "STD", start: 2026, end: 2027, aav: 1.05, expiry: "RFA", signed: "2026-07-01" } ],
+    src: ["capwages"],
+  },
+  wetsch: {
+    name: "Carson Wetsch", born: null, pos: "RW", shoots: null, group: "prospect", team: "Minors",
+    contracts: [ { type: "ELC", start: 2026, end: 2028, aav: 0.9975, expiry: "RFA" } ],
+    src: ["capwages"],
+  },
+  sinn: {
+    name: "Phillip Sinn", born: null, pos: "D", shoots: null, group: "prospect", team: "Minors",
+    contracts: [ { type: "ELC", start: 2026, end: 2027, aav: 1.05, expiry: "RFA" } ],
+    src: ["capwages"],
+  },
+
+  // ───────────── PROSPECTS (unsigned rights) ─────────────
+  verhoeff: {
+    name: "Keaton Verhoeff", born: "2008-06-19", pos: "RD", shoots: "R", group: "prospect",
+    draft: "2026 · R1 #9 (via OTT, Eklund trade)", team: "Unconfirmed (was North Dakota)", epRank: 34,
+    rights: "Unsigned · sign by Jun 1, 2030", eta: "27-28 to 28-29",
+    contracts: [],
+    proj: [ { start: 2029, years: 3, aav: 1.0, basis: "ELC (2026 draftee max $1M)." } ],
+    src: ["wikiVerhoeff", "capwages", "epRanks", "wiki2026Draft"],
+  },
+  lin: {
+    name: "Ryan Lin", born: "2008-04-18", pos: "RD", shoots: "R", group: "prospect",
+    draft: "2026 · R1 #21 (from PHI)", team: "Denver (NCAA)", epRank: 47,
+    rights: "Unsigned · sign by Jun 1, 2030", eta: "28-29 or later",
+    contracts: [],
+    proj: [ { start: 2030, years: 3, aav: 1.0, basis: "ELC." } ],
+    note: "57 pts in 53 GP with Vancouver (WHL) before the draft.",
+    src: ["wikiLin", "capwages", "epRanks", "macklinYears"],
   },
   ravensbergen: {
-    name: "Joshua Ravensbergen", born: "2006-07-12", pos: "G",
-    tags: [],
-    contracts: [
-      { type: "ELC", aav: 0.9, start: "28-29", end: "30-31", fa: "RFA",
-        note: "Projected ELC start. 2025 1st rd (#30). Development." },
-    ],
-    projectedAAV: 3.0, projectedTerm: 3,
-    acquired: "Draft: #30, 2025",
-    ceiling: "Starter", floor: "Platoon",
+    name: "Joshua Ravensbergen", born: "2006-11-27", pos: "G", shoots: "R", group: "prospect",
+    draft: "2025 · R1 #30", team: "Michigan State (NCAA)", epRank: 23,
+    rights: "Unsigned · NCAA extends rights", eta: "29-30 or later",
+    contracts: [],
+    proj: [ { start: 2028, years: 3, aav: 1.0, basis: "ELC." }, { start: 2031, years: 3, aav: 3.0, basis: "Second deal as 1B." } ],
+    src: ["fandomRavens", "dfoRavens", "epRanks", "macklinYears"],
+  },
+  wang: {
+    name: "Haoxi (Simon) Wang", born: "2007-07-27", pos: "D", shoots: null, group: "prospect",
+    draft: "2025 · R2 #33", team: "NCAA (per research)", epRank: 146,
+    rights: "Unsigned · Aug 15, 2029", eta: "28-29 or later", contracts: [],
+    note: "6'6\". First China-born player drafted this high.",
+    src: ["wikiWang", "capwages", "epRanks"],
+  },
+  mckinney: {
+    name: "Cole McKinney", born: "2007-03-16", pos: "C", shoots: "R", group: "prospect",
+    draft: "2025 · R2 #53", team: "Michigan (NCAA)",
+    rights: "Unsigned · Aug 15, 2029", eta: "28-29 or later", contracts: [],
+    src: ["wikiMcKinney", "capwages"],
+  },
+  mutryn: {
+    name: "Teddy Mutryn", born: null, pos: "C", shoots: null, group: "prospect",
+    draft: "2025 · R3 #95", team: "NCAA", rights: "Unsigned · Aug 15, 2029", eta: "Long-term", contracts: [],
+    src: ["capwages"],
+  },
+  knowling: {
+    name: "Brady Knowling", born: null, pos: "G", shoots: null, group: "prospect",
+    draft: "2026 · R4 #127", team: "Saginaw (OHL)", rights: "Unsigned · Jun 1, 2030", eta: "Long-term", contracts: [],
+    src: ["wiki2026Draft", "capwages"],
+  },
+  gustafson: {
+    name: "Jake Gustafson", born: null, pos: "C", shoots: null, group: "prospect",
+    draft: "2026 · R6 #174", team: "Portland (WHL)", rights: "Unsigned · Jun 1, 2030", eta: "Long-term", contracts: [],
+    src: ["wiki2026Draft", "capwages"],
+  },
+  karmanov: {
+    name: "Alexander Karmanov", born: null, pos: "LD", shoots: "L", group: "prospect",
+    draft: "2026 · R7 #201", team: "North Bay (OHL)", rights: "Unsigned · Jun 1, 2030", eta: "Long shot", contracts: [],
+    note: "7'1\".",
+    src: ["wiki2026Draft", "capwages"],
   },
 };
 
-// ══════════ ENGINE: Compute status + age for a given season ══════════
-
-/** Parse "YY-YY" to get the first year as number (e.g. "26-27" → 2026) */
-const parseYear = (s) => 2000 + parseInt(s.split("-")[0]);
-
-/** Age at season start (October of first calendar year) */
-export function ageAt(born, seasonId) {
-  const [y,m] = born.split("-").map(Number);
-  const seasonStart = parseYear(seasonId);
-  // If born before October, they've had their birthday; otherwise subtract 1
-  return seasonStart - y - (m > 10 ? 1 : 0);
+// Derive display fields once.
+for (const [key, p] of Object.entries(P)) {
+  p.key = key;
+  const parts = p.name.replace(/\(.*?\)\s*/g, "").trim().split(" ");
+  p.last = p.last || (key === "sahlinwallenius" ? "Sahlin Wallenius" : parts[parts.length - 1]);
+  p.contracts = p.contracts || [];
+  p.proj = p.proj || [];
+  p.src = p.src || [];
 }
 
-/** Derive contract status for a player in a given season */
-export function statusFor(key, seasonId) {
-  const player = DB[key];
-  if (!player) return { status: "f", aav: 0 };
-  const szn = parseYear(seasonId);
-
-  for (const c of player.contracts) {
-    const cStart = parseYear(c.start);
-    const cEnd = parseYear(c.end);
-    if (szn >= cStart && szn <= cEnd) {
-      const isLast = szn === cEnd;
-      const isELC = c.type === "ELC";
-      if (isLast) {
-        return { status: c.fa === "RFA" ? "lr" : "lu", aav: c.aav, source: c.source };
-      }
-      return { status: isELC ? "e" : "x", aav: c.aav, source: c.source };
-    }
-  }
-  // Beyond contract — projected
-  return { status: "r", aav: player.projectedAAV || 0 };
-}
-
-/** Get tags for a player in a season (may change — e.g. Dickinson PP2→PP1) */
-export function tagsFor(key, seasonId) {
-  const player = DB[key];
-  if (!player) return [];
-  const szn = parseYear(seasonId);
-  // If player has projectedTags and is beyond their last contract
-  if (player.projectedTags) {
-    const lastEnd = Math.max(...player.contracts.map(c => parseYear(c.end)));
-    if (szn > lastEnd) return player.projectedTags;
-  }
-  // Special: Dickinson gets PP1 from 27-28 onward
-  if (key === "dickinson" && szn >= 2027) {
-    return player.tags.map(t => t === "PP2" ? "PP1" : t);
-  }
-  // Special: Chernyshov gets PP1 added when on projected contract
-  if (key === "chernyshov") {
-    const lastEnd = Math.max(...player.contracts.map(c => parseYear(c.end)));
-    if (szn > lastEnd) return [...player.tags, "PP1"];
-  }
-  return player.tags;
-}
-
-/** Build a player object for the roster view */
-export function buildPlayer(key, seasonId) {
-  const player = DB[key];
-  if (!player) return null;
-  const { status, aav, source } = statusFor(key, seasonId);
-  const age = ageAt(player.born, seasonId);
-  const tags = tagsFor(key, seasonId);
-  return {
-    key, name: player.name, pos: player.pos, age, cost: aav,
-    status, tags, source: source || null,
-    acquired: player.acquired, ceiling: player.ceiling, floor: player.floor,
-    note: player.note,
-  };
-}
-
-export { DB as PLAYERS };
-export default DB;
+export const PLAYERS = P;
+export default P;

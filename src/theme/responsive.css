@@ -71,12 +71,16 @@ nav,
   }
 }
 
-/* Safe area insets for notched devices */
-@supports (padding-bottom: env(safe-area-inset-bottom)) {
-  footer {
-    padding-bottom: calc(20px + env(safe-area-inset-bottom));
-  }
+/* P071: bottom sheet becomes a centered panel on wider screens */
+@media (min-width: 761px) {
+  .sheet-backdrop { align-items: center !important; }
+  .sheet-panel { border-radius: 14px !important; }
 }
+input[type=number]::-webkit-inner-spin-button { opacity: 0.4; }
+select { font-family: inherit; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0d0e10; }
+::-webkit-scrollbar-thumb { background: #272b31; border-radius: 5px; border: 2px solid #0d0e10; }
 
 /* === INTERACTIVE STATES === */
 

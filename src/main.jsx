@@ -4,25 +4,18 @@ import "./theme/responsive.css";
 import App from "./App.jsx";
 import PasswordGate from "./components/PasswordGate.jsx";
 
+const KEY = "p071_auth";
+
 function Root() {
-  const [authed, setAuthed] = useState(() => sessionStorage.getItem("p071_auth") === "1");
-  const [arriving, setArriving] = useState(false);
-
-  const handleAuth = () => {
-    sessionStorage.setItem("p071_auth", "1");
-    setArriving(true);
-    setTimeout(() => setAuthed(true), 200);
-  };
-
-  if (!authed) {
-    return <PasswordGate onAuth={handleAuth} />;
-  }
-
-  return <App arriving={arriving} />;
+  const [authed, setAuthed] = useState(() => { try { return sessionStorage.getItem(KEY) === "1"; } catch { return false; } });
+  const [gate, setGate] = useState(!authed);
+  const onAuth = () => { try { sessionStorage.setItem(KEY, "1"); } catch { /* private mode */ } setAuthed(true); };
+  return (
+    <>
+      {authed && <App />}
+      {gate && <PasswordGate onAuth={onAuth} onDone={() => setGate(false)} />}
+    </>
+  );
 }
 
-createRoot(document.getElementById("root")).render(
-  <StrictMode>
-    <Root />
-  </StrictMode>
-);
+createRoot(document.getElementById("root")).render(<StrictMode><Root /></StrictMode>);

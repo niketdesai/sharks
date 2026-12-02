@@ -1,142 +1,48 @@
-import { useState, useEffect } from "react";
 import { PROJECT } from "../config.js";
+import { AS_OF_LABEL } from "../data/meta.js";
+import { T, st } from "../theme/tokens.js";
+import { useModel } from "../model/store.jsx";
 
 /**
- * NND Project Shell
- *
- * Provides: top bar, horizontal-scroll nav, footer, and the "arrival" animation
- * sequence that plays after the PasswordGate hands off.
- *
- * The arrival sequence:
- * 1. Header slides down from top (0.4s)
- * 2. Nav fades in (0.3s, delayed 0.2s)
- * 3. Content fades up (0.4s, delayed 0.4s)
- * 4. Footer fades in last (0.3s, delayed 0.6s)
+ * App shell: fixed header + tabs, content fills the rest of the viewport.
+ * `fill` views (Roster) manage their own scrolling; others scroll in <main>.
  */
-
-export default function Shell({ tabs, activeTab, onTabChange, arriving, children }) {
-  const [revealed, setRevealed] = useState(false);
-
-  useEffect(() => {
-    // Trigger arrival animation after mount
-    const t = setTimeout(() => setRevealed(true), 100);
-    return () => clearTimeout(t);
-  }, []);
-
-  const accent = PROJECT.accent;
-
+export default function Shell({ tabs, activeTab, onTabChange, fill, children }) {
+  const { changes } = useModel();
   return (
-    <div
-      style={{
-        minHeight: "100dvh",
-        display: "flex",
-        flexDirection: "column",
-        background: "#0a0a0a",
-        overflow: "visible",
-      }}
-    >
-      {/* Top Bar */}
-      <header
-        style={{
-          padding: "16px 20px 12px",
-          borderBottom: "1px solid #1a1a1a",
-          opacity: revealed ? 1 : 0,
-          transform: revealed ? "translateY(0)" : "translateY(-20px)",
-          transition: "opacity 0.4s ease, transform 0.4s ease",
-        }}
-      >
-        <div
-          style={{
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: 13,
-            fontWeight: 600,
-            letterSpacing: "0.08em",
-            color: "#f0ede5",
-          }}
-        >
-          {PROJECT.name.toUpperCase()}
-        </div>
+    <div style={{ height: "100dvh", display: "flex", flexDirection: "column", background: T.c.bg0 }}>
+      <header style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 16px 0", flexWrap: "wrap" }}>
+        <FinMark />
+        <div style={{ ...st.mono(12.5, T.c.t0, { fontWeight: 700, letterSpacing: "0.1em" }) }}>SHARKS PERSONNEL MODEL</div>
+        <span style={{ flex: 1 }} />
+        <span style={st.mono(9.5, T.c.t5)}>
+          data {AS_OF_LABEL} · {PROJECT.version}{changes ? <span style={{ color: T.c.warn }}> · scenario</span> : null}
+        </span>
       </header>
-
-      {/* Nav — horizontal scroll, no hamburger */}
-      {tabs.length > 1 && (
-        <nav
-          style={{
-            display: "flex",
-            gap: 0,
-            overflowX: "auto",
-            WebkitOverflowScrolling: "touch",
-            scrollbarWidth: "none",
-            borderBottom: "1px solid #151515",
-            opacity: revealed ? 1 : 0,
-            transform: revealed ? "translateY(0)" : "translateY(-10px)",
-            transition: "opacity 0.3s ease 0.2s, transform 0.3s ease 0.2s",
-          }}
-        >
-          {tabs.map((tab) => {
-            const active = tab.id === activeTab;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => onTabChange(tab.id)}
-                style={{
-                  flex: "0 0 auto",
-                  padding: "12px 20px",
-                  background: "transparent",
-                  border: "none",
-                  borderBottom: active ? `2px solid ${accent}` : "2px solid transparent",
-                  color: active ? "#f0ede5" : "#666",
-                  fontFamily: "'DM Sans', sans-serif",
-                  fontSize: 13,
-                  fontWeight: active ? 600 : 400,
-                  cursor: "pointer",
-                  transition: "color 0.2s, border-color 0.2s",
-                  whiteSpace: "nowrap",
-                  minHeight: 44, // Touch target
-                }}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </nav>
-      )}
-
-      {/* Content */}
-      <main
-        className="anim-stagger"
-        style={{
-          flex: 1,
-          padding: "0 0 20px",
-          opacity: revealed ? 1 : 0,
-          transform: revealed ? "translateY(0)" : "translateY(16px)",
-          transition: "opacity 0.4s ease 0.4s, transform 0.4s ease 0.4s",
-        }}
-      >
+      <nav style={{ display: "flex", overflowX: "auto", borderBottom: `1px solid ${T.c.bg4}`, padding: "0 8px" }}>
+        {tabs.map((t) => {
+          const on = t.id === activeTab;
+          return (
+            <button key={t.id} type="button" onClick={() => onTabChange(t.id)} style={{
+              flex: "0 0 auto", padding: "10px 12px", minHeight: 42, background: "transparent", border: "none",
+              borderBottom: `2px solid ${on ? T.c.accent : "transparent"}`, color: on ? T.c.t0 : T.c.t4,
+              fontFamily: T.fonts.sans, fontSize: 13.5, fontWeight: on ? 700 : 500, cursor: "pointer",
+            }}>{t.label}</button>
+          );
+        })}
+      </nav>
+      <main key={activeTab} className="view-enter" style={{ flex: 1, minHeight: 0, overflow: fill ? "hidden" : "auto" }}>
         {children}
       </main>
-
-      {/* Footer */}
-      <footer
-        style={{
-          padding: "20px",
-          textAlign: "center",
-          borderTop: "1px solid #151515",
-          opacity: revealed ? 1 : 0,
-          transition: "opacity 0.3s ease 0.6s",
-        }}
-      >
-        <span
-          style={{
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: 9,
-            color: "#2a2a2a",
-            letterSpacing: "0.05em",
-          }}
-        >
-          {PROJECT.entity} · {PROJECT.name} · {PROJECT.version}
-        </span>
-      </footer>
     </div>
+  );
+}
+
+function FinMark() {
+  return (
+    <svg width="22" height="16" viewBox="0 0 44 32" aria-hidden>
+      <path d="M4 28 C14 26 22 18 26 2 C30 14 34 22 42 28 Z" fill={T.c.accent} />
+      <path d="M0 30 Q11 26 22 30 T44 30" stroke={T.c.t5} strokeWidth="2" fill="none" />
+    </svg>
   );
 }
