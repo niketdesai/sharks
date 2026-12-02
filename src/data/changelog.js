@@ -1,5 +1,8 @@
 /** Product changelog shown in Notes. Newest first. */
 export const CHANGELOG = [
+  { v: "v3.1.1", date: "Dec 1, 2026", items: [
+    "Short link corrected to niket.is/sharks (niket.is/building/p071 does not resolve to the site).",
+  ] },
   { v: "v3.1.0", date: "Dec 1, 2026", items: [
     "Stats: 26-27 points (goalies: SV%) on every row, full line in the player card. Pulled from the NHL's own stats feed; refreshed weekly.",
     "Season record is now derived from results: 12-16-2 after 30 (lost 5-2 at New Jersey Dec 1).",

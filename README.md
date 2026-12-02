@@ -2,7 +2,7 @@
 
 Multi-year roster, contract and cap model for the San Jose Sharks, 2026-27 through 2031-32 — the Celebrini window.
 
-Live: https://niketdesai.github.io/sharks/ · short link https://niket.is/building/p071 · passcode in `src/config.js`
+Live: https://niketdesai.github.io/sharks/ · short link https://niket.is/sharks · passcode in `src/config.js`
 
 ## What it does
 
