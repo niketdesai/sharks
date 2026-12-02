@@ -22,7 +22,7 @@ export function SlotRow({ cell, h, hoverKey, onHover, onTap, selected, edit }) {
       onMouseLeave={() => isP && onHover?.(null)}
       onClick={() => onTap?.(cell)}
       onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onTap?.(cell)}
-      title={isP ? `${cell.full} · ${cell.pos} · $${fmt(cell.aav)}M` : `Open ${cell.pos} slot · est $${fmt(cell.aav)}M`}
+      title={isP ? `${cell.full} · ${cell.pos} · $${fmt(cell.aav)}M${cell.stat ? `\n${cell.stat.long}` : ""}` : `Open ${cell.pos} slot · est $${fmt(cell.aav)}M`}
       style={{
         position: "relative", height: h, display: "grid",
         gridTemplateColumns: "3px minmax(0,1fr) 17px 44px 38px", alignItems: "center", columnGap: 5,
@@ -54,6 +54,7 @@ export function SlotRow({ cell, h, hoverKey, onHover, onTap, selected, edit }) {
               whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
             }}>{cell.name}</span>
             {star && <span title="Cornerstone" style={{ color: T.c.teal, fontSize: 9, lineHeight: 1 }}>★</span>}
+            {cell.stat && <span title={cell.stat.long} style={st.mono(9, T.c.t5, { flexShrink: 0 })}>{cell.stat.short}</span>}
             {cell.move === "up" && <span title="Moved up a line" style={st.mono(8, T.c.ok)}>▲</span>}
             {cell.move === "down" && <span title="Moved down a line" style={st.mono(8, T.c.t6)}>▼</span>}
             {flagged && <span title={cell.notes.map((n) => n.text).join("\n")} style={st.mono(9, T.c.warn)}>⚑</span>}

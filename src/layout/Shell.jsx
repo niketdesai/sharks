@@ -1,6 +1,6 @@
 import { PROJECT } from "../config.js";
 import { AS_OF_LABEL } from "../data/meta.js";
-import { T, st } from "../theme/tokens.js";
+import { T, st, hexA } from "../theme/tokens.js";
 import { useModel } from "../model/store.jsx";
 
 /**
@@ -8,7 +8,7 @@ import { useModel } from "../model/store.jsx";
  * `fill` views (Roster) manage their own scrolling; others scroll in <main>.
  */
 export default function Shell({ tabs, activeTab, onTabChange, fill, children }) {
-  const { changes } = useModel();
+  const { changes, shared, ownChanges, adoptShared, exitShared, shareError, clearShareError } = useModel();
   return (
     <div style={{ height: "100dvh", display: "flex", flexDirection: "column", background: T.c.bg0 }}>
       <header style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 16px 0", flexWrap: "wrap" }}>
@@ -16,7 +16,7 @@ export default function Shell({ tabs, activeTab, onTabChange, fill, children }) 
         <div style={{ ...st.mono(12.5, T.c.t0, { fontWeight: 700, letterSpacing: "0.1em" }) }}>SHARKS PERSONNEL MODEL</div>
         <span style={{ flex: 1 }} />
         <span style={st.mono(9.5, T.c.t5)}>
-          data {AS_OF_LABEL} · {PROJECT.version}{changes ? <span style={{ color: T.c.warn }}> · scenario</span> : null}
+          data {AS_OF_LABEL} · {PROJECT.version}{shared ? <span style={{ color: T.c.info }}> · shared scenario</span> : changes ? <span style={{ color: T.c.warn }}> · scenario</span> : null}
         </span>
       </header>
       <nav style={{ display: "flex", overflowX: "auto", borderBottom: `1px solid ${T.c.bg4}`, padding: "0 8px" }}>
@@ -31,10 +31,34 @@ export default function Shell({ tabs, activeTab, onTabChange, fill, children }) 
           );
         })}
       </nav>
+      {shared && (
+        <div role="status" style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", padding: "7px 16px", background: hexA(T.c.info, 0.12), borderBottom: `1px solid ${hexA(T.c.info, 0.35)}` }}>
+          <span style={st.sans(12, T.c.t1, { fontWeight: 600 })}>Viewing a shared scenario · {changes} change{changes === 1 ? "" : "s"} · read-only</span>
+          <span style={{ flex: 1 }} />
+          <BannerButton onClick={adoptShared} strong>Copy into my edits{ownChanges ? ` (replaces ${ownChanges})` : ""}</BannerButton>
+          <BannerButton onClick={exitShared}>Exit</BannerButton>
+        </div>
+      )}
+      {shareError && (
+        <div role="alert" style={{ display: "flex", alignItems: "center", gap: 8, padding: "7px 16px", background: hexA(T.c.danger, 0.12), borderBottom: `1px solid ${hexA(T.c.danger, 0.35)}` }}>
+          <span style={st.sans(12, T.c.t1)}>{shareError}</span>
+          <span style={{ flex: 1 }} />
+          <BannerButton onClick={clearShareError}>Dismiss</BannerButton>
+        </div>
+      )}
       <main key={activeTab} className="view-enter" style={{ flex: 1, minHeight: 0, overflow: fill ? "hidden" : "auto" }}>
         {children}
       </main>
     </div>
+  );
+}
+
+function BannerButton({ onClick, strong, children }) {
+  return (
+    <button type="button" onClick={onClick} style={{
+      ...st.sans(12, strong ? T.c.bg0 : T.c.t1, { fontWeight: 700 }), minHeight: 30, padding: "0 12px", borderRadius: 6, cursor: "pointer",
+      background: strong ? T.c.info : "transparent", border: `1px solid ${strong ? T.c.info : T.c.bg6}`,
+    }}>{children}</button>
   );
 }
 

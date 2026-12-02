@@ -1,5 +1,12 @@
 /** Product changelog shown in Notes. Newest first. */
 export const CHANGELOG = [
+  { v: "v3.1.0", date: "Dec 1, 2026", items: [
+    "Stats: 26-27 points (goalies: SV%) on every row, full line in the player card. Pulled from the NHL's own stats feed; refreshed weekly.",
+    "Season record is now derived from results: 12-16-2 after 30 (lost 5-2 at New Jersey Dec 1).",
+    "New Depth tab: every season by position. Flags off-position players (Misa C on LW, Cagnoni LD on RD) and shows signed vs projected vs open slots per position.",
+    "Share link: a read-only link to your scenario. The viewer can copy it into their own edits or exit.",
+    "Tabs follow the URL (#depth, #cap…).",
+  ] },
   { v: "v3.0.1", date: "Dec 1, 2026", items: [
     "Source conflicts: 13 down to 2 open. 9 resolved with the source that settled each (Lin and Wang merged into one); Ravensbergen moved to plan notes, since it is plan vs research, not a source conflict.",
     "26-27 now shows the Dec 1 lineup at New Jersey: Dellandrea 3C, Gaudette 4C, Cagnoni on D3; Goodrow, Dickinson, Pohlkamp scratched.",

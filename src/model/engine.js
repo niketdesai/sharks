@@ -6,6 +6,7 @@
  */
 
 import { PLAYERS } from "../data/players.js";
+import { STATS } from "../data/stats.js";
 import { CAP, DEAD, LEAGUE_MIN } from "../data/meta.js";
 import { SEASONS, SEASON_META, BASE_PLAN, ROLES, PLAN_NOTES } from "../data/plan.js";
 
@@ -105,6 +106,15 @@ function findRow(plan, key) {
   return null;
 }
 
+/** Current-season stat line for a player, or null. Short = what fits on a row. */
+export function statLine(key) {
+  const s = STATS.skaters[key];
+  if (s) return { kind: "s", ...s, short: `${s.p}p`, long: `${s.gp} GP · ${s.g} G · ${s.a} A · ${s.p} P · ${s.pm > 0 ? "+" : ""}${s.pm} · ${s.toi} TOI` };
+  const g = STATS.goalies[key];
+  if (g) return { kind: "g", ...g, short: g.svp.toFixed(3).replace(/^0/, ""), long: `${g.gp} GP · ${g.w}-${g.l}-${g.ot} · ${g.svp.toFixed(3).replace(/^0/, "")} SV% · ${g.gaa.toFixed(2)} GAA` };
+  return null;
+}
+
 /** Resolve one season into cells, totals, flags. */
 export function resolveSeason(y, scen) {
   const plan = planAt(y, scen);
@@ -148,6 +158,7 @@ export function resolveSeason(y, scen) {
         age: ageAt(p.born, y), aav: k.aav, status: k.status, signed: k.signed, end: k.end, expiry: k.expiry,
         edited: k.edited, proj: k.proj, contract: k.contract,
         tags: rolesAt(entry, y), move, raise, notes, injury: y === 2026 ? p.injury : null,
+        stat: y === 2026 ? statLine(entry) : null,
       };
     });
   }

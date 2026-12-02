@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { T, st, hexA } from "../theme/tokens.js";
 import { PLAYERS } from "../data/players.js";
-import { STATUS, label, fmt, fmtExact, makeTbd, availableFor, SEASONS } from "../model/engine.js";
+import { STATUS, label, fmt, fmtExact, makeTbd, availableFor, SEASONS, statLine } from "../model/engine.js";
+import { STATS } from "../data/stats.js";
 import { useModel } from "../model/store.jsx";
 import { Sheet, Sources, Badge, Button, StatusSwatch, RoleMarks, Money } from "./ui.jsx";
 
@@ -52,6 +53,28 @@ export default function PlayerSheet({ target, onClose }) {
     <Sheet open onClose={onClose}
       title={p.name}
       sub={[p.pos, p.shoots && `shoots ${p.shoots}`, cell.age != null && `${cell.age} in ${s.label}`, p.born ? `born ${p.born}` : "birth date unverified"].filter(Boolean).join(" · ")}>
+
+      {/* Current-season stats (NHL feed) */}
+      {(() => {
+        const sl = statLine(cell.key);
+        if (!sl) return null;
+        const cells = sl.kind === "s"
+          ? [["GP", sl.gp], ["G", sl.g], ["A", sl.a], ["P", sl.p], ["+/-", `${sl.pm > 0 ? "+" : ""}${sl.pm}`], ["TOI", sl.toi]]
+          : [["GP", sl.gp], ["W-L-OT", `${sl.w}-${sl.l}-${sl.ot}`], ["SV%", sl.short], ["GAA", sl.gaa.toFixed(2)], ["SO", sl.so]];
+        return (
+          <div style={{ marginBottom: 14 }}>
+            <div style={{ ...st.label(T.c.t5), marginBottom: 6 }}>26-27 stats · through {STATS.asOf}</div>
+            <div style={{ display: "grid", gridTemplateColumns: `repeat(${cells.length}, 1fr)`, gap: 4 }}>
+              {cells.map(([k, v]) => (
+                <div key={k} style={{ background: T.c.bg1, borderRadius: 6, padding: "6px 4px", textAlign: "center" }}>
+                  <div style={st.mono(14, T.c.t0, { fontWeight: 700 })}>{v}</div>
+                  <div style={st.mono(9, T.c.t5)}>{k}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      })()}
 
       {/* This season */}
       <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 12px", background: T.c.bg1, borderRadius: 8, marginBottom: 14 }}>
@@ -137,7 +160,7 @@ export default function PlayerSheet({ target, onClose }) {
       )}
 
       <div style={{ ...st.label(T.c.t5), margin: "16px 0 6px" }}>Sources</div>
-      <Sources ids={p.src} />
+      <Sources ids={statLine(cell.key) ? [...p.src, "nhlApi"] : p.src} />
     </Sheet>
   );
 }

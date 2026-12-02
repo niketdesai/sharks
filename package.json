@@ -1,14 +1,15 @@
 {
   "name": "p071-sharks",
   "private": true,
-  "version": "3.0.1",
+  "version": "3.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
     "check": "node scripts/validate.mjs",
-    "prebuild": "node scripts/validate.mjs"
+    "prebuild": "node scripts/validate.mjs",
+    "stats": "node scripts/fetch-stats.mjs"
   },
   "dependencies": {
     "html-to-image": "^1.11.11",

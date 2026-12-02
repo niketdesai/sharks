@@ -17,6 +17,7 @@ export default function Roster() {
   const [sel, setSel] = useState(null); // { y, id, row, i }
   const [legend, setLegend] = useState(!mobile);
   const [exporting, setExporting] = useState(null);
+  const [copied, setCopied] = useState(null);
   const touch = useRef(null);
   const fileRef = useRef(null);
 
@@ -47,6 +48,18 @@ export default function Roster() {
     setExporting(null);
   };
 
+  const shareLink = async () => {
+    try {
+      const url = await model.shareUrl();
+      if (navigator.share && mobile) { await navigator.share({ title: "Sharks scenario", url }); setCopied("Shared"); }
+      else { await navigator.clipboard.writeText(url); setCopied("Link copied"); }
+    } catch (e) {
+      if (e?.name === "AbortError") return;
+      setCopied("Copy failed");
+    }
+    setTimeout(() => setCopied(null), 2200);
+  };
+
   const exportJson = () => {
     const blob = new Blob([JSON.stringify(model.scen, null, 2)], { type: "application/json" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "p071-scenario.json"; a.click();
@@ -71,8 +84,11 @@ export default function Roster() {
       {/* Toolbar */}
       <div style={{ padding: mobile ? "8px 12px" : "8px 16px", borderBottom: `1px solid ${T.c.bg4}`, background: T.c.bg0, display: "flex", flexDirection: "column", gap: 8 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-          <Button active={edit} onClick={() => setEdit(!edit)} title="Swap players, change projections and open slots">{edit ? "✓ Editing plan" : "✎ Edit plan"}</Button>
-          {changes > 0 && (
+          {!model.shared && <Button active={edit} onClick={() => setEdit(!edit)} title="Swap players, change projections and open slots">{edit ? "✓ Editing plan" : "✎ Edit plan"}</Button>}
+          {changes > 0 && !model.shared && (
+            <Button small onClick={shareLink} title="Copy a read-only link to this scenario">{copied || "Share link"}</Button>
+          )}
+          {changes > 0 && !model.shared && (
             <>
               <span style={{ ...st.mono(10.5, T.c.warn), fontWeight: 600 }}>Scenario · {changes} change{changes === 1 ? "" : "s"}</span>
               <Button small tone="danger" onClick={() => confirm("Discard all scenario changes?") && model.reset()}>Reset</Button>

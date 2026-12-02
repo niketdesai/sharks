@@ -12,6 +12,8 @@ export const AS_OF_LABEL = "Dec 1, 2026";
 
 export const SOURCES = {
   capwages:     { name: "CapWages · Sharks", url: "https://capwages.com/teams/san_jose_sharks" },
+  nhlApi:       { name: "NHL.com stats feed · Sharks 2026-27", url: "https://api-web.nhle.com/v1/club-stats/SJS/now" },
+  nhlStatsPage: { name: "NHL.com · Sharks stats", url: "https://www.nhl.com/sharks/stats" },
   puckpedia:    { name: "PuckPedia · Sharks", url: "https://puckpedia.com/team/san-jose-sharks" },
   sjhnCap:      { name: "San Jose Hockey Now · cap table (Dec 1)", url: "https://sanjosehockeynow.com/san-jose-sharks-salary-cap/" },
   dfoLines:     { name: "Daily Faceoff · line combinations (Nov 30)", url: "https://www.dailyfaceoff.com/teams/san-jose-sharks/line-combinations" },
