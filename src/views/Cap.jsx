@@ -86,7 +86,7 @@ export default function Cap() {
   const mobile = useMedia("(max-width: 760px)");
   const cell = { ...st.mono(11, T.c.t1), textAlign: "right", padding: "6px 8px", whiteSpace: "nowrap" };
   const head = { ...st.label(T.c.t4), textAlign: "right", padding: "6px 8px" };
-  const rowLabel = { ...st.mono(10.5, T.c.t3), padding: "6px 8px", whiteSpace: "nowrap", position: "sticky", left: 0, background: T.c.bg0 };
+  const rowLabel = { ...st.mono(10.5, T.c.t3), padding: "6px 10px 6px 16px", whiteSpace: "nowrap", position: "sticky", left: 0, zIndex: 1, background: T.c.bg0, boxShadow: `8px 0 8px -8px rgba(0,0,0,0.9)` };
 
   const pct = (v, s) => `${Math.round((v / s.cap.upper) * 100)}%`;
   const core = (s) => CORE.reduce((sum, k) => {
@@ -126,15 +126,15 @@ export default function Cap() {
       </Section>
 
       <Section title="Numbers">
-        <div style={{ overflowX: "auto", padding: "0 16px" }}>
+        <div style={{ overflowX: "auto", overscrollBehaviorX: "contain" }}>
           <table style={{ borderCollapse: "collapse", minWidth: 560, width: "100%" }}>
-            <thead><tr><th style={{ ...head, textAlign: "left", position: "sticky", left: 0, background: T.c.bg0 }}>$M</th>{seasons.map((s) => <th key={s.y} style={head}>{s.label}</th>)}</tr></thead>
+            <thead><tr><th style={{ ...rowLabel, ...st.label(T.c.t4), textAlign: "left" }}>$M</th>{seasons.map((s, i) => <th key={s.y} style={{ ...head, paddingRight: i === seasons.length - 1 ? 16 : 8 }}>{s.label}</th>)}</tr></thead>
             <tbody>
               {rows.map((r, i) => r.sep ? <tr key={i}><td colSpan={seasons.length + 1} style={{ height: 8 }} /></tr> : (
                 <tr key={r.k} style={{ borderTop: `1px solid ${T.c.bg3}` }} title={r.title}>
                   <td style={rowLabel}>{r.c && <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: 2, background: r.c, marginRight: 6 }} />}{r.k}</td>
                   {seasons.map((s) => (
-                    <td key={s.y} style={{ ...cell, color: r.color ? r.color(s) : T.c.t1, fontWeight: r.bold ? 700 : 500 }}>
+                    <td key={s.y} style={{ ...cell, color: r.color ? r.color(s) : T.c.t1, fontWeight: r.bold ? 700 : 500, paddingRight: s.y === seasons[seasons.length - 1].y ? 16 : 8 }}>
                       {r.f(s)}{r.sub && <span style={{ ...st.mono(9, T.c.t5), marginLeft: 5 }}>{r.sub(s)}</span>}
                     </td>
                   ))}

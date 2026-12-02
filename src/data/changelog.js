@@ -1,5 +1,11 @@
 /** Product changelog shown in Notes. Newest first. */
 export const CHANGELOG = [
+  { v: "v3.1.3", date: "Dec 1, 2026", items: [
+    "Mobile: Roster's full season header scrolls away; a slim bar (season, cap bar, space) takes over. Tap it to jump back up.",
+    "Mobile: Cap numbers table no longer shows figures through the gap beside the frozen label column.",
+    "Mobile: Picks grid fits all seven rounds on screen; Prospects pipeline and summary no longer scroll sideways.",
+    "Mobile: active season pill follows swipes; no blank padding rows outside Edit plan.",
+  ] },
   { v: "v3.1.2", date: "Dec 1, 2026", items: [
     "Season phases: 26-27 Wild-card race, 27-28 Playoff push, Cup runs start 28-29.",
   ] },

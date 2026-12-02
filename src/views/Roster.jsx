@@ -2,9 +2,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { toPng } from "html-to-image";
 import { T, st, hexA } from "../theme/tokens.js";
 import { useModel } from "../model/store.jsx";
-import SeasonCard, { CARD_W } from "../components/SeasonCard.jsx";
+import SeasonCard, { CARD_W, CapBar } from "../components/SeasonCard.jsx";
 import PlayerSheet from "../components/PlayerSheet.jsx";
-import { Button, StatusLegend, RoleLegend, useMedia } from "../components/ui.jsx";
+import { Button, Badge, StatusLegend, RoleLegend, useMedia } from "../components/ui.jsx";
+import { fmt } from "../model/engine.js";
 import { AS_OF_LABEL } from "../data/meta.js";
 
 export default function Roster() {
@@ -18,10 +19,16 @@ export default function Roster() {
   const [legend, setLegend] = useState(!mobile);
   const [exporting, setExporting] = useState(null);
   const [copied, setCopied] = useState(null);
+  const [slim, setSlim] = useState(false);
+  const mScroll = useRef(null);
   const touch = useRef(null);
   const fileRef = useRef(null);
 
   useEffect(() => { if (!edit) setSel(null); }, [edit]);
+  useEffect(() => {
+    if (!mobile) return;
+    document.querySelector(`[data-pill="${mi}"]`)?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  }, [mi, mobile]);
 
   const minRows = useMemo(() => ({
     X: Math.max(3, ...seasons.map((s) => s.rows.X.length + (edit ? 1 : 0))),
@@ -116,7 +123,7 @@ export default function Roster() {
         {mobile && (
           <div style={{ display: "flex", gap: 4, overflowX: "auto" }} className="scroll-hide">
             {seasons.map((ss, i) => (
-              <button key={ss.y} type="button" onClick={() => setMi(i)} style={{
+              <button key={ss.y} type="button" data-pill={i} onClick={() => setMi(i)} style={{
                 ...st.mono(12, i === mi ? T.c.bg1 : T.c.t3, { fontWeight: 700 }), flex: "0 0 auto", minHeight: 34, padding: "0 12px",
                 borderRadius: 17, border: `1px solid ${i === mi ? T.c.accent : T.c.bg5}`, background: i === mi ? T.c.accent : "transparent", cursor: "pointer",
               }}>
@@ -132,10 +139,27 @@ export default function Roster() {
 
       {/* Grid */}
       {mobile ? (
-        <div style={{ flex: 1, overflow: "auto", minHeight: 0 }} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-          <SeasonCard s={s} width="100%" rowH={28} minRows={minRows} hoverKey={hoverKey} onHover={setHoverKey}
-            onTap={onTap} selected={sel} edit={edit} />
-          <div style={{ ...st.mono(9.5, T.c.t6), textAlign: "center", padding: "10px 0 24px" }}>Swipe left or right to change season</div>
+        <div style={{ flex: 1, minHeight: 0, position: "relative" }}>
+          <div ref={mScroll} style={{ height: "100%", overflowY: "auto", overflowX: "hidden", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch" }}
+            onScroll={(e) => setSlim(e.currentTarget.scrollTop > 150)} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+            <SeasonCard s={s} width="100%" rowH={30} minRows={edit ? minRows : { X: 0, IR: 0 }} hoverKey={hoverKey} onHover={setHoverKey}
+              onTap={onTap} selected={sel} edit={edit} stickyHeader={false} />
+            <div style={{ ...st.mono(9.5, T.c.t6), textAlign: "center", padding: "10px 0 calc(24px + env(safe-area-inset-bottom))" }}>Swipe left or right to change season</div>
+          </div>
+          {/* Slim summary that takes over once the full header scrolls away */}
+          <div aria-hidden={!slim} onClick={() => mScroll.current?.scrollTo({ top: 0, behavior: "smooth" })} style={{
+            position: "absolute", top: 0, left: 0, right: 0, zIndex: 4, display: "grid", gridTemplateColumns: "auto auto 1fr auto", alignItems: "center", gap: 8,
+            padding: "8px 12px", background: T.c.bg1, borderBottom: `1px solid ${T.c.bg4}`, boxShadow: "0 6px 10px -8px rgba(0,0,0,0.9)",
+            transform: slim ? "translateY(0)" : "translateY(-110%)", opacity: slim ? 1 : 0, transition: "transform 160ms ease, opacity 160ms ease",
+            pointerEvents: slim ? "auto" : "none", cursor: "pointer",
+          }}>
+            <span style={st.sans(15, T.c.t0, { fontWeight: 700 })}>{s.label}</span>
+            <Badge color={s.meta.kind === "actual" ? T.c.teal : T.c.t4} solid={s.meta.kind === "actual"}>{s.meta.kind === "actual" ? "ACTUAL" : "PLAN"}</Badge>
+            <CapBar t={s.totals} cap={s.cap} height={6} />
+            <span style={st.mono(11.5, s.totals.space < 0 ? T.c.danger : s.totals.space < 3 ? T.c.warn : T.c.ok, { fontWeight: 700 })}>
+              {s.totals.space >= 0 ? "+" : "−"}{fmt(Math.abs(s.totals.space))}
+            </span>
+          </div>
         </div>
       ) : (
         <div style={{ flex: 1, overflow: "auto", minHeight: 0 }} onMouseLeave={() => setHoverKey(null)}>

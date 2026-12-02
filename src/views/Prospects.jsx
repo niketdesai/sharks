@@ -21,20 +21,30 @@ export default function Prospects() {
 
   return (
     <div style={{ padding: "16px 0 40px", maxWidth: 1180 }}>
-      <div style={{ padding: "0 16px 16px", display: "flex", gap: 10, flexWrap: "wrap" }}>
+      <div style={{ padding: "0 16px 16px", display: mobile ? "grid" : "flex", gap: mobile ? 6 : 10, flexWrap: "wrap" }}>
         {[["#1", "EliteProspects system rank", ["epRanks"]], ["#2", "McKeen's 2026-27", ["mckeens"]], ["3", "2026 first-rounders (2, 9, 21)", ["wiki2026Draft"]]].map(([big, txt, src]) => (
+          mobile ? (
+            <div key={txt} style={{ display: "grid", gridTemplateColumns: "44px 1fr", alignItems: "center", gap: 10, background: T.c.bg2, border: `1px solid ${T.c.bg4}`, borderRadius: 10, padding: "8px 12px" }}>
+              <div style={st.sans(22, T.c.t0, { fontWeight: 700, lineHeight: 1 })}>{big}</div>
+              <div style={{ minWidth: 0 }}>
+                <div style={st.mono(10.5, T.c.t3)}>{txt}</div>
+                <div style={{ marginTop: 2 }}><Sources ids={src} /></div>
+              </div>
+            </div>
+          ) : (
           <div key={txt} style={{ background: T.c.bg2, border: `1px solid ${T.c.bg4}`, borderRadius: 10, padding: "10px 14px", minWidth: 150 }}>
             <div style={st.sans(26, T.c.t0, { fontWeight: 700, lineHeight: 1 })}>{big}</div>
             <div style={{ ...st.mono(10, T.c.t4), marginTop: 4 }}>{txt}</div>
             <div style={{ marginTop: 4 }}><Sources ids={src} /></div>
           </div>
+          )
         ))}
       </div>
 
       {/* Pipeline swimlane: where each prospect enters the plan */}
       <Section title="Pipeline · first season in the plan">
-        <div style={{ overflowX: "auto", padding: "0 16px" }}>
-          <div style={{ display: "grid", gridTemplateColumns: `repeat(${SEASONS.length}, minmax(120px, 1fr))`, gap: 6, minWidth: 720 }}>
+        <div style={{ padding: "0 16px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: mobile ? "repeat(3, minmax(0,1fr))" : `repeat(${SEASONS.length}, minmax(120px, 1fr))`, gap: 6 }}>
             {SEASONS.map((y) => {
               const arrivals = list.filter((p) => firstAppearance(p.key, scen)?.y === y);
               return (
@@ -44,7 +54,7 @@ export default function Prospects() {
                     const fa = firstAppearance(p.key, scen);
                     return (
                       <div key={p.key} style={{ display: "flex", justifyContent: "space-between", gap: 6, padding: "3px 6px", marginBottom: 3, borderRadius: 4, background: hexA(T.c.accent, 0.12) }}>
-                        <span style={st.sans(12, T.c.t0, { fontWeight: 600 })}>{p.last}</span>
+                        <span style={{ ...st.sans(12, T.c.t0, { fontWeight: 600 }), whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 0 }}>{p.last}</span>
                         <span style={st.mono(9.5, T.c.t3)}>{fa.row === "X" ? "EX" : fa.row}</span>
                       </div>
                     );
