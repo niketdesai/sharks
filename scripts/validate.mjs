@@ -3,7 +3,7 @@
  * Fails the build on errors; prints warnings and plan conflicts.
  */
 import { PLAYERS } from "../src/data/players.js";
-import { SOURCES, CAP, DEAD } from "../src/data/meta.js";
+import { SOURCES, CAP, DEAD, DISCREPANCIES } from "../src/data/meta.js";
 import { BASE_PLAN, SEASONS, ROLES } from "../src/data/plan.js";
 import { PICKS, COMPS, MOVES } from "../src/data/assets.js";
 import { resolveAll, label, fmt, isTbd } from "../src/model/engine.js";
@@ -44,6 +44,11 @@ for (const y of SEASONS) {
 // Assets
 for (const [yr, rounds] of Object.entries(PICKS)) for (let r = 1; r <= 7; r++) if (!rounds[r]) err(`picks ${yr} R${r} missing`);
 for (const [k, c] of Object.entries(COMPS)) for (const x of c.comps) for (const s of x.src) if (!SOURCES[s]) err(`comps ${k}: unknown source ${s}`);
+for (const [k, c] of Object.entries(COMPS)) for (const x of c.comps) if ((x.aav == null) === !x.range) err(`comps ${k}: ${x.player} needs exactly one of aav or range`);
+for (const d of DISCREPANCIES) {
+  if (!["open", "resolved"].includes(d.status)) err(`discrepancy "${d.topic}": status must be open|resolved`);
+  for (const s of d.src) if (!SOURCES[s]) err(`discrepancy "${d.topic}": unknown source ${s}`);
+}
 if (!MOVES.length) warn("no transaction log");
 
 // Resolved seasons

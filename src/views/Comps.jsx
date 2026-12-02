@@ -6,6 +6,9 @@ import { CAP } from "../data/meta.js";
 import { fmt, fmtExact, label } from "../model/engine.js";
 import { Section, Sources } from "../components/ui.jsx";
 
+const aavText = (c) => (c.range ? `${fmtExact(c.range[0])}–${fmtExact(c.range[1])}` : fmtExact(c.aav));
+const pctText = (c) => (c.range ? c.range.map((v) => ((v / c.cap) * 100).toFixed(1)).join("–") : ((c.aav / c.cap) * 100).toFixed(1)) + "%";
+
 function Strip({ comps, model, max, band }) {
   const x = (v) => `${(v / max) * 100}%`;
   return (
@@ -15,7 +18,9 @@ function Strip({ comps, model, max, band }) {
         <span key={t} style={{ position: "absolute", left: x(t), top: 30, transform: "translateX(-50%)", ...st.mono(8.5, T.c.t6) }}>{t}</span>
       ))}
       {band && <div title={band.label} style={{ position: "absolute", left: x(band.lo), width: `${((band.hi - band.lo) / max) * 100}%`, top: 16, height: 14, background: hexA(T.status.r, 0.18), borderRadius: 3 }} />}
-      {comps.map((c) => (
+      {comps.map((c) => c.range ? (
+        <span key={c.player} title={`${c.player} ${aavText(c)}`} style={{ position: "absolute", left: x(c.range[0]), width: `${((c.range[1] - c.range[0]) / max) * 100}%`, top: 18, height: 8, borderRadius: 4, border: `2px solid ${T.c.t3}`, boxSizing: "border-box", background: hexA(T.c.t3, 0.15) }} />
+      ) : (
         <span key={c.player} title={`${c.player} ${fmtExact(c.aav)}`} style={{ position: "absolute", left: x(c.aav), top: 16, width: 12, height: 12, marginLeft: -6, borderRadius: 6, background: T.c.t3, boxShadow: `0 0 0 2px ${T.c.bg2}` }} />
       ))}
       {model && (
@@ -31,7 +36,7 @@ export default function Comps() {
   return (
     <div style={{ padding: "16px 0 40px", maxWidth: 1100 }}>
       <div style={{ ...st.sans(12.5, T.c.t3), padding: "0 16px 14px", maxWidth: 760 }}>
-        Each card compares the model's projection (◆) with signed comparables (●). "% of cap" divides AAV by the league ceiling in the deal's first season, so 2026 and 2027 signings compare fairly. Edit a projection in Roster → Edit plan → tap the player.
+        Each card compares the model's projection (◆) with signed comparables (●). An outlined bar is a reported range for a deal whose exact terms aren't public yet. "% of cap" divides AAV by the league ceiling in the deal's first season, so 2026 and 2027 signings compare fairly. Edit a projection in Roster → Edit plan → tap the player.
       </div>
       <div style={{ padding: "0 16px", display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(330px, 1fr))", gap: 12 }}>
         {Object.entries(COMPS).map(([key, c]) => {
@@ -58,11 +63,11 @@ export default function Comps() {
                   <div key={x.player} style={{ padding: "6px 0", borderTop: `1px solid ${T.c.bg3}` }}>
                     <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
                       <span style={st.sans(12.5, T.c.t1, { fontWeight: 600 })}>{x.player} <span style={st.mono(10, T.c.t5)}>{x.team}</span></span>
-                      <span style={st.mono(11.5, T.c.t0, { fontWeight: 700 })}>{fmtExact(x.aav)} × {x.years}</span>
+                      <span style={st.mono(11.5, T.c.t0, { fontWeight: 700 })}>{aavText(x)} × {x.years}</span>
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", gap: 8, ...st.mono(10, T.c.t5) }}>
                       <span>{x.signed} · {x.context}</span>
-                      <span>{((x.aav / x.cap) * 100).toFixed(1)}%</span>
+                      <span style={{ whiteSpace: "nowrap" }}>{pctText(x)}</span>
                     </div>
                   </div>
                 ))}

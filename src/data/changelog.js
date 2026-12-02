@@ -1,5 +1,15 @@
 /** Product changelog shown in Notes. Newest first. */
 export const CHANGELOG = [
+  { v: "v3.0.1", date: "Dec 1, 2026", items: [
+    "Source conflicts: 13 down to 2 open. 9 resolved with the source that settled each (Lin and Wang merged into one); Ravensbergen moved to plan notes, since it is plan vs research, not a source conflict.",
+    "26-27 now shows the Dec 1 lineup at New Jersey: Dellandrea 3C, Gaudette 4C, Cagnoni on D3; Goodrow, Dickinson, Pohlkamp scratched.",
+    "Captaincy confirmed by the team: Celebrini C; Goodrow, Wennberg, Toffoli, Nurse A.",
+    "Couture: birth date added; retired but listed active, so his $8M counts. Vlasic buyout ends after 26-27.",
+    "Askarov catches right. Wang (Boston University), Verhoeff (North Dakota), Lin (Denver) confirmed.",
+    "Injury notes for Sherwood, Chernyshov, Musty. Trouba is back.",
+    "Comps: Edvinsson's Dec 1 offer sheet shown as its reported $7.1–9.55M range, not a point.",
+    "Roster move added: Nov 26 recalls (Lund, Cagnoni).",
+  ] },
   { v: "v3.0.0", date: "Dec 1, 2026", items: [
     "Rebuilt on a contract-first engine. Status, age and cap math are derived and checked before every build.",
     "26-27 is the actual lineup (DFO Nov 30). It reconciles to CapWages' $96.07M to the dollar.",

@@ -11,6 +11,7 @@ const MOVE = { trade: "Trade", sign: "Signing", draft: "Draft", out: "Departure"
 export default function Notes() {
   const { seasons } = useModel();
   const flags = seasons.flatMap((s) => s.flags.map((f) => ({ ...f, label: s.label })));
+  const open = DISCREPANCIES.filter((d) => d.status === "open");
   return (
     <div style={{ padding: "16px 0 40px", maxWidth: 980 }}>
       <Section title={`Model flags · ${flags.length}`}>
@@ -25,11 +26,14 @@ export default function Notes() {
         </div>
       </Section>
 
-      <Section title={`Source conflicts · ${DISCREPANCIES.length}`}>
+      <Section title={`Source conflicts · ${open.length} open · ${DISCREPANCIES.length - open.length} resolved`}>
         <div style={{ padding: "0 16px", display: "grid", gap: 6 }}>
-          {DISCREPANCIES.map((d) => (
-            <div key={d.topic} style={{ padding: "8px 12px", background: T.c.bg2, borderRadius: 6 }}>
-              <div style={st.sans(13, T.c.t0, { fontWeight: 700 })}>{d.topic}</div>
+          {[...open, ...DISCREPANCIES.filter((d) => d.status !== "open")].map((d) => (
+            <div key={d.topic} style={{ padding: "8px 12px", background: T.c.bg2, borderRadius: 6, borderLeft: `3px solid ${d.status === "open" ? T.c.warn : hexA(T.c.ok, 0.5)}` }}>
+              <div style={{ display: "flex", gap: 8, alignItems: "baseline" }}>
+                <Badge color={d.status === "open" ? T.c.warn : T.c.ok}>{d.status === "open" ? "OPEN" : "RESOLVED"}</Badge>
+                <span style={st.sans(13, d.status === "open" ? T.c.t0 : T.c.t2, { fontWeight: 700 })}>{d.topic}</span>
+              </div>
               <div style={{ ...st.sans(12.5, T.c.t2), margin: "2px 0 4px" }}>{d.detail}</div>
               <Sources ids={d.src} />
             </div>

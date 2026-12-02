@@ -44,16 +44,16 @@ const P = {
   stenberg: {
     name: "Ivar Stenberg", born: "2007-09-30", pos: "LW", shoots: "L", group: "nhl",
     draft: "2026 · R1 #2",
-    contracts: [ { type: "ELC", start: 2026, end: 2028, aav: 1.075, expiry: "RFA", signed: "2026-07-02", note: "Up to $3.25M bonuses. Cap hit sits above the posted 2026 ELC max ($1M) — unresolved." } ],
+    contracts: [ { type: "ELC", start: 2026, end: 2028, aav: 1.075, expiry: "RFA", signed: "2026-07-02", note: "Up to $3.25M bonuses. Both trackers list $1.075M, above the posted 2026 ELC max ($1M); reason not published." } ],
     proj: [ { start: 2029, years: 7, aav: 11.0, basis: "Top-2 pick on PP1 as a rookie. Carlsson $18M, Fantilli $13.75M set the ceiling." } ],
-    src: ["hrRoster", "puckpedia", "capwages"],
+    src: ["hrRoster", "puckpedia", "capwages", "wikiStenberg", "ppMouElc"],
   },
   chernyshov: {
-    name: "Igor Chernyshov", born: "2005-11-30", pos: "LW", shoots: "R", group: "nhl", injury: "IR since Oct 28",
+    name: "Igor Chernyshov", born: "2005-11-30", pos: "LW", shoots: "R", group: "nhl", injury: "IR since Oct 28 · upper body · projected back Dec 8",
     draft: "2024 · R2 #33",
     contracts: [ { type: "ELC", start: 2025, end: 2027, aav: 0.945417, expiry: "RFA", signed: "2024-07-31", note: "3yr/$2.925M. Slid in 2024-25." } ],
     proj: [ { start: 2028, years: 5, aav: 4.0, basis: "Graf $4.25M is the in-house middle-six anchor." } ],
-    src: ["hrRoster", "capwagesCherny"],
+    src: ["hrRoster", "capwagesCherny", "insideTheRinkDec1"],
   },
   graf: {
     name: "Collin Graf", born: "2002-09-21", pos: "RW", shoots: "R", group: "nhl",
@@ -80,11 +80,11 @@ const P = {
     src: ["hrRoster", "capwages"],
   },
   sherwood: {
-    name: "Kiefer Sherwood", born: "1995-03-31", pos: "LW", shoots: "R", group: "nhl", injury: "IR",
+    name: "Kiefer Sherwood", born: "1995-03-31", pos: "LW", shoots: "R", group: "nhl", injury: "IR · right arm · skating no-contact Nov 30",
     acquired: "Trade from VAN, Jan 19, 2026 (2027 2nd)",
     contracts: [ { type: "EXT", start: 2026, end: 2030, aav: 5.75, expiry: "UFA",
       note: "5yr/$28.75M. Full NTC 26-27; M-NTC 16/13/10/5 after." } ],
-    src: ["hrRoster", "capwages", "spotracDraft"],
+    src: ["hrRoster", "capwages", "spotracDraft", "sjhnNov30"],
   },
   goodrow: {
     name: "Barclay Goodrow", born: "1993-02-26", pos: "LW", shoots: "L", group: "nhl",
@@ -115,9 +115,9 @@ const P = {
     src: ["hrRoster", "capwages"],
   },
   couture: {
-    name: "Logan Couture", born: null, pos: "C", shoots: "L", group: "nhl", injury: "IR — career over",
-    contracts: [ { type: "STD", start: 2019, end: 2026, aav: 8.0, expiry: "UFA", note: "Live contract on IR; counts against the cap. 3-team M-NTC." } ],
-    src: ["capwages", "nhlCouture"],
+    name: "Logan Couture", born: "1989-03-28", pos: "C", shoots: "L", group: "nhl", injury: "IR · retired Apr 2025, listed active to finish the deal",
+    contracts: [ { type: "STD", start: 2019, end: 2026, aav: 8.0, expiry: "UFA", note: "Live contract on IR, not LTIR; counts against the cap. 3-team M-NTC." } ],
+    src: ["capwages", "nhlCouture", "wikiCouture", "yahooCap"],
   },
 
   // ───────────── DEFENSE ─────────────
@@ -176,13 +176,13 @@ const P = {
 
   // ───────────── GOALIES ─────────────
   askarov: {
-    name: "Yaroslav Askarov", born: "2002-06-16", pos: "G", shoots: "L", group: "nhl",
+    name: "Yaroslav Askarov", born: "2002-06-16", pos: "G", shoots: "R", group: "nhl",
     contracts: [ { type: "STD", start: 2025, end: 2026, aav: 2.0, expiry: "RFA", note: "2yr bridge." } ],
     proj: [
       { start: 2027, years: 3, aav: 5.0, basis: "Bridge. .889 sv% through Nov 25 argues bridge ($4–5.5M)." },
       { start: 2030, years: 5, aav: 7.5, basis: "Long-term starter. Dustin Wolf $7.5M×7." },
     ],
-    src: ["hrRoster", "capwagesAskarov"],
+    src: ["hrRoster", "capwagesAskarov", "wikiAskarov"],
   },
   nedeljkovic: {
     name: "Alex Nedeljkovic", born: "1996-01-07", pos: "G", shoots: "L", group: "nhl",
@@ -192,12 +192,12 @@ const P = {
 
   // ───────────── PROSPECTS (signed, in the system) ─────────────
   musty: {
-    name: "Quentin Musty", born: "2005-07-06", pos: "LW", shoots: "L", group: "prospect", injury: "IR (AHL)",
+    name: "Quentin Musty", born: "2005-07-06", pos: "LW", shoots: "L", group: "prospect", injury: "IR · upper body · projected back Jan 1",
     draft: "2023 · R1", team: "San Jose (AHL)", epRank: 158,
     contracts: [ { type: "ELC", start: 2025, end: 2027, aav: 0.909167, expiry: "RFA" } ],
     proj: [ { start: 2028, years: 2, aav: 1.5, basis: "Bridge." }, { start: 2030, years: 4, aav: 4.0, basis: "Top-six RW if he earns L2." } ],
     note: "45 pts in 61 AHL GP last season.",
-    src: ["hrRoster", "capwages", "epRanks"],
+    src: ["hrRoster", "capwages", "epRanks", "insideTheRinkDec1"],
   },
   bystedt: {
     name: "Filip Bystedt", born: "2004-02-04", pos: "C", shoots: "L", group: "prospect",
@@ -238,11 +238,12 @@ const P = {
   // ───────────── PROSPECTS (unsigned rights) ─────────────
   verhoeff: {
     name: "Keaton Verhoeff", born: "2008-06-19", pos: "RD", shoots: "R", group: "prospect",
-    draft: "2026 · R1 #9 (via OTT, Eklund trade)", team: "Unconfirmed (was North Dakota)", epRank: 34,
+    draft: "2026 · R1 #9 (via OTT, Eklund trade)", team: "North Dakota (NCAA)", epRank: 34,
     rights: "Unsigned · sign by Jun 1, 2030", eta: "27-28 to 28-29",
     contracts: [],
     proj: [ { start: 2029, years: 3, aav: 1.0, basis: "ELC (2026 draftee max $1M)." } ],
-    src: ["wikiVerhoeff", "capwages", "epRanks", "wiki2026Draft"],
+    note: "5 pts in 11 GP by Nov 14; first college goal that week.",
+    src: ["cbsVerhoeff", "wikiVerhoeff", "capwages", "epRanks", "wiki2026Draft"],
   },
   lin: {
     name: "Ryan Lin", born: "2008-04-18", pos: "RD", shoots: "R", group: "prospect",
@@ -250,8 +251,8 @@ const P = {
     rights: "Unsigned · sign by Jun 1, 2030", eta: "28-29 or later",
     contracts: [],
     proj: [ { start: 2030, years: 3, aav: 1.0, basis: "ELC." } ],
-    note: "57 pts in 53 GP with Vancouver (WHL) before the draft.",
-    src: ["wikiLin", "capwages", "epRanks", "macklinYears"],
+    note: "Freshman, #4. 57 pts in 53 GP with Vancouver (WHL) before the draft.",
+    src: ["denverLin", "wikiLin", "capwages", "epRanks", "macklinYears"],
   },
   ravensbergen: {
     name: "Joshua Ravensbergen", born: "2006-11-27", pos: "G", shoots: "R", group: "prospect",
@@ -262,11 +263,11 @@ const P = {
     src: ["fandomRavens", "dfoRavens", "epRanks", "macklinYears"],
   },
   wang: {
-    name: "Haoxi (Simon) Wang", born: "2007-07-27", pos: "D", shoots: null, group: "prospect",
-    draft: "2025 · R2 #33", team: "NCAA (per research)", epRank: 146,
+    name: "Haoxi (Simon) Wang", born: "2007-07-27", pos: "D", shoots: "L", group: "prospect",
+    draft: "2025 · R2 #33", team: "Boston University (NCAA)", epRank: 146,
     rights: "Unsigned · Aug 15, 2029", eta: "28-29 or later", contracts: [],
-    note: "6'6\". First China-born player drafted this high.",
-    src: ["wikiWang", "capwages", "epRanks"],
+    note: "6'6\". First China-born player drafted this high. 16 GP, 3 G, 6 A at BU.",
+    src: ["dobberWang", "wikiWang", "capwages", "epRanks"],
   },
   mckinney: {
     name: "Cole McKinney", born: "2007-03-16", pos: "C", shoots: "R", group: "prospect",

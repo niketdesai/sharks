@@ -69,7 +69,7 @@ export const COMPS = {
     comps: [
       { player: "Lane Hutson", team: "MTL", aav: 8.85, years: 8, signed: "Oct 2025", cap: 104.0, context: "Top-pair LD, signed a year early", src: ["research"] },
       { player: "Pavel Mintyukov", team: "ANA", aav: 7.2, years: 5, signed: "Jul 5, 2026", cap: 104.0, context: "Signed before offer sheets could land", src: ["research"] },
-      { player: "Simon Edvinsson", team: "DET", aav: 9.5, years: 2, signed: "Late 2026 (pending)", cap: 104.0, context: "SEA offer sheet. 25 pts in 72 GP, 22:21 TOI", src: ["research"] },
+      { player: "Simon Edvinsson", team: "DET", aav: null, range: [7.1, 9.55], years: 2, signed: "Dec 1, 2026 (offer sheet)", cap: 104.0, context: "SEA offer sheet; DET has a week to match. Friedman: 'higher end' of the range. SJ had pursued a trade.", src: ["sjhnDec1"] },
       { player: "Bowen Byram", team: "CHI", aav: 12.5, years: 6, signed: "Jul 1, 2026", cap: 113.5, context: "Veteran LD — upper bound, not a pure comp", src: ["research"] },
     ],
   },
@@ -108,5 +108,6 @@ export const MOVES = [
   { date: "2026-09-08", type: "sign",  text: "Samsonov 1yr two-way." },
   { date: "2026-09-16", type: "out",   text: "Klingberg (Sep 11) and Reaves (Sep 16) retired." },
   { date: "2026-10-28", type: "roster", text: "Chernyshov + Wennberg to IR; Hajek + Bystedt recalled; Cagnoni to AHL." },
+  { date: "2026-11-26", type: "roster", text: "Lund + Cagnoni recalled from AHL San Jose; Leason + Hajek reassigned." },
 ];
-export const MOVES_SRC = ["nhlTrades", "nhlEklund", "scoreEklund", "nbcFA", "espnTx", "cbsTx", "wiki2026Draft"];
+export const MOVES_SRC = ["nhlTrades", "nhlEklund", "scoreEklund", "nbcFA", "espnTx", "cbsTx", "phrNov26", "wiki2026Draft"];
