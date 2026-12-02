@@ -15,10 +15,10 @@ export const SEASONS = [2026, 2027, 2028, 2029, 2030, 2031];
 const REC = `${STATS.record.w}-${STATS.record.l}-${STATS.record.ot}`;
 
 export const SEASON_META = {
-  2026: { kind: "actual", phase: "Playoff push",  note: `Actual lineup · Dec 1 at NJ · ${REC} after ${STATS.record.gp}`, src: ["fearFinDec1", "dfoLines", "sjhnNov30", "nhlApi"] },
-  2027: { kind: "plan",   phase: "Cup run 1",     note: "Celebrini $18.8M starts. Smith + Askarov RFA decisions." },
-  2028: { kind: "plan",   phase: "Cup run 2",     note: "Misa, Dickinson, Chernyshov second contracts start." },
-  2029: { kind: "plan",   phase: "Cup run 3",     note: "Last year of Nurse + Trouba. Stenberg second contract." },
+  2026: { kind: "actual", phase: "Wild-card race", note: `Actual lineup · Dec 1 at NJ · ${REC} after ${STATS.record.gp}`, src: ["fearFinDec1", "dfoLines", "sjhnNov30", "nhlApi"] },
+  2027: { kind: "plan",   phase: "Playoff push",   note: "Celebrini $18.8M starts. Smith + Askarov RFA decisions." },
+  2028: { kind: "plan",   phase: "Cup run 1",     note: "Misa, Dickinson, Chernyshov second contracts start." },
+  2029: { kind: "plan",   phase: "Cup run 2",     note: "Last year of Nurse + Trouba. Stenberg second contract." },
   2030: { kind: "plan",   phase: "Reload",        note: "$17.5M of Nurse + Trouba off the books. Top-4 D to rebuild." },
   2031: { kind: "plan",   phase: "Celebrini yr 5", note: "Final year before Celebrini can walk (NMC year)." },
 };

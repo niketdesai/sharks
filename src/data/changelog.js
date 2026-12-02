@@ -1,5 +1,8 @@
 /** Product changelog shown in Notes. Newest first. */
 export const CHANGELOG = [
+  { v: "v3.1.2", date: "Dec 1, 2026", items: [
+    "Season phases: 26-27 Wild-card race, 27-28 Playoff push, Cup runs start 28-29.",
+  ] },
   { v: "v3.1.1", date: "Dec 1, 2026", items: [
     "Short link corrected to niket.is/sharks (niket.is/building/p071 does not resolve to the site).",
   ] },
