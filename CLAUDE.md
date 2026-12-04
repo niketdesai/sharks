@@ -24,7 +24,7 @@ Rules for any Claude session editing this repo, including the scheduled update t
 - Pohlkamp: PP2 from 27-28.
 - Musty: L3 RW on arrival, L2 RW after.
 - Ravensbergen: G2 in 28-29 per plan (research ETA 29-30+ — flagged).
-- Season phases: 26-27 Wild-card race · 27-28 Playoff push · 28-29 Cup run 1 · 29-30 Cup run 2 · 30-31 Reload · 31-32 Celebrini yr 5.
+- Season phases: 26-27 Wild-card race · 27-28 Playoff push · 28-29 WCF run · 29-30 Cup run · 30-31 Reload · 31-32 Celebrini yr 5.
 - 26-27 column = actual lineup: the most recent game-day lineup (Daily Faceoff, SJHN, Fear the Fin). PP/PK units from DFO. Later columns = plan.
 
 ## Nicknames

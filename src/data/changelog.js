@@ -1,5 +1,8 @@
 /** Product changelog shown in Notes. Newest first. */
 export const CHANGELOG = [
+  { v: "v3.1.4", date: "Dec 3, 2026", items: [
+    "Season phases: 28-29 WCF run, 29-30 Cup run.",
+  ] },
   { v: "v3.1.3", date: "Dec 1, 2026", items: [
     "Mobile: Roster's full season header scrolls away; a slim bar (season, cap bar, space) takes over. Tap it to jump back up.",
     "Mobile: Cap numbers table no longer shows figures through the gap beside the frozen label column.",
