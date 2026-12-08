@@ -109,5 +109,6 @@ export const MOVES = [
   { date: "2026-09-16", type: "out",   text: "Klingberg (Sep 11) and Reaves (Sep 16) retired." },
   { date: "2026-10-28", type: "roster", text: "Chernyshov + Wennberg to IR; Hajek + Bystedt recalled; Cagnoni to AHL." },
   { date: "2026-11-26", type: "roster", text: "Lund + Cagnoni recalled from AHL San Jose; Leason + Hajek reassigned." },
+  { date: "2026-12-04", type: "roster", text: "Sherwood activated off IR; Pohlkamp reassigned to AHL San Jose." },
 ];
-export const MOVES_SRC = ["nhlTrades", "nhlEklund", "scoreEklund", "nbcFA", "espnTx", "cbsTx", "phrNov26", "wiki2026Draft"];
+export const MOVES_SRC = ["nhlTrades", "nhlEklund", "scoreEklund", "nbcFA", "espnTx", "cbsTx", "phrNov26", "phrDec4", "wiki2026Draft"];

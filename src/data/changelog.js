@@ -1,5 +1,11 @@
 /** Product changelog shown in Notes. Newest first. */
 export const CHANGELOG = [
+  { v: "v3.1.5", date: "Dec 7, 2026", items: [
+    "Weekly data refresh. Stats and record: 13-17-3 after 33 (2-3 OT loss at Pittsburgh Dec 6). Next: SEA at home Dec 8.",
+    "26-27 lineup is now Dec 6 at Pittsburgh: Smith up to L1 with Stenberg and Celebrini; Toffoli-Wennberg-Graf L2; Lund-Misa-Sherwood L3; Goodrow-Dellandrea-Gaudette L4; Dickinson back on D2 with Trouba. Marchment (lower body, day-to-day), Ostapchuk and Allan out.",
+    "Sherwood activated off IR Dec 4; Pohlkamp reassigned to AHL San Jose (off the 26-27 NHL rows).",
+    "26-27 PP/PK units from DFO Dec 7: Cagnoni on PP1, Orlov to PP2; Graf on PK1; Goodrow off the PK.",
+  ] },
   { v: "v3.1.4", date: "Dec 3, 2026", items: [
     "Season phases: 28-29 WCF run, 29-30 Cup run.",
   ] },

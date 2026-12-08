@@ -7,8 +7,8 @@
  * shows a blank. Projections are labeled as projections everywhere.
  */
 
-export const AS_OF = "2026-12-01";
-export const AS_OF_LABEL = "Dec 1, 2026";
+export const AS_OF = "2026-12-07";
+export const AS_OF_LABEL = "Dec 7, 2026";
 
 export const SOURCES = {
   capwages:     { name: "CapWages · Sharks", url: "https://capwages.com/teams/san_jose_sharks" },
@@ -16,7 +16,7 @@ export const SOURCES = {
   nhlStatsPage: { name: "NHL.com · Sharks stats", url: "https://www.nhl.com/sharks/stats" },
   puckpedia:    { name: "PuckPedia · Sharks", url: "https://puckpedia.com/team/san-jose-sharks" },
   sjhnCap:      { name: "San Jose Hockey Now · cap table (Dec 1)", url: "https://sanjosehockeynow.com/san-jose-sharks-salary-cap/" },
-  dfoLines:     { name: "Daily Faceoff · line combinations (Nov 30)", url: "https://www.dailyfaceoff.com/teams/san-jose-sharks/line-combinations" },
+  dfoLines:     { name: "Daily Faceoff · line combinations (Dec 7, from Dec 6 game)", url: "https://dailyfaceoff.com/teams/san-jose-sharks/line-combinations" },
   hrRoster:     { name: "Hockey-Reference · 2026-27 roster (birth dates)", url: "https://www.hockey-reference.com/teams/SJS/2027.html" },
   wikiSeason:   { name: "Wikipedia · 2026-27 Sharks season", url: "https://en.wikipedia.org/wiki/2026%E2%80%9327_San_Jose_Sharks_season" },
   espnCelebrini:{ name: "ESPN · Celebrini 5yr/$94M", url: "https://www.espn.com/nhl/story/_/id/49480184/sharks-sign-macklin-celebrini-five-year-94m-extension" },
@@ -81,6 +81,11 @@ export const SOURCES = {
   ppMouElc:     { name: "PuckPedia · MOU ELC maximums", url: "https://puckpedia.com/news/new-mou" },
   cwMou:        { name: "CapWages · 2025 MOU summary", url: "https://capwages.com/articles/2025-memorandum-of-understanding" },
   insideTheRinkDec1: { name: "InsideTheRink · SJ at NJ preview, injuries (Dec 1)", url: "https://insidetherink.com/nhl-game-preview-san-jose-sharks-at-new-jersey-devils-with-line-combinations-12-01-2026/" },
+  nhlBoxDec6:   { name: "NHL.com boxscore · SJ at PIT (Dec 6)", url: "https://api-web.nhle.com/v1/gamecenter/2026020476/boxscore" },
+  phrDec4:      { name: "Pro Hockey Rumors · Sherwood activated, Pohlkamp reassigned (Dec 4)", url: "https://www.prohockeyrumors.com/2026/12/sharks-activate-kiefer-sherwood-reassign-eric-pohlkamp.html" },
+  cbsSherwoodDec4: { name: "CBS · Sherwood activated off IR (Dec 4)", url: "https://www.cbssports.com/fantasy/hockey/news/sharks-kiefer-sherwood-activated-off-injured-reserve/" },
+  cbsMarchmentDec6: { name: "CBS · Marchment late scratch (Dec 6)", url: "https://www.cbssports.com/fantasy/hockey/news/sharks-mason-marchment-late-scratch-sunday/" },
+  phrDec7:      { name: "Pro Hockey Rumors · injury notes, Marchment (Dec 7)", url: "https://www.prohockeyrumors.com/2026/12/injury-notes-canadiens-marchment-gustafsson-lapierre.html" },
   research:     { name: "P071 research audit (Dec 1, 2026)", url: null },
 };
 
@@ -159,8 +164,8 @@ export const DISCREPANCIES = [
     detail: "The Sharks bought out the final year (25-26) of his deal. A one-year buyout spreads over two seasons, so the last charge ($1,166,667) lands in 26-27 and nothing follows. CapWages is correct.",
     src: ["cpVlasic", "capwages"] },
   { status: "resolved", topic: "Lines",
-    detail: "DFO and SJHN (both Nov 30) agree. Model now uses the Dec 1 game lineup at New Jersey: Dellandrea in at 3C, Cagnoni on D3; Goodrow, Dickinson, Pohlkamp healthy scratches.",
-    src: ["dfoLines", "sjhnNov30", "fearFinDec1", "shdDec1"] },
+    detail: "Fear the Fin's Dec 6 projection had Marchment on L3 and Lund on L4; Marchment was a late scratch (lower body) and Gaudette came in. NHL boxscore confirms who dressed; DFO (Dec 7) gives slots and units. Model uses Dec 6 at Pittsburgh.",
+    src: ["nhlBoxDec6", "dfoLines", "cbsMarchmentDec6"] },
   { status: "resolved", topic: "Captaincy",
     detail: "Celebrini named the 11th full-time captain Sep 25, 2026. Alternates: Goodrow and Wennberg at home, Toffoli and Nurse on the road (Sep 30).",
     src: ["nhlCaptain", "nhlAlternates"] },
