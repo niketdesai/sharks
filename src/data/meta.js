@@ -7,8 +7,8 @@
  * shows a blank. Projections are labeled as projections everywhere.
  */
 
-export const AS_OF = "2026-12-07";
-export const AS_OF_LABEL = "Dec 7, 2026";
+export const AS_OF = "2026-12-14";
+export const AS_OF_LABEL = "Dec 14, 2026";
 
 export const SOURCES = {
   capwages:     { name: "CapWages · Sharks", url: "https://capwages.com/teams/san_jose_sharks" },
@@ -16,7 +16,7 @@ export const SOURCES = {
   nhlStatsPage: { name: "NHL.com · Sharks stats", url: "https://www.nhl.com/sharks/stats" },
   puckpedia:    { name: "PuckPedia · Sharks", url: "https://puckpedia.com/team/san-jose-sharks" },
   sjhnCap:      { name: "San Jose Hockey Now · cap table (Dec 1)", url: "https://sanjosehockeynow.com/san-jose-sharks-salary-cap/" },
-  dfoLines:     { name: "Daily Faceoff · line combinations (Dec 7, from Dec 6 game)", url: "https://dailyfaceoff.com/teams/san-jose-sharks/line-combinations" },
+  dfoLines:     { name: "Daily Faceoff · line combinations (Dec 12, from Dec 11 game)", url: "https://dailyfaceoff.com/teams/san-jose-sharks/line-combinations" },
   hrRoster:     { name: "Hockey-Reference · 2026-27 roster (birth dates)", url: "https://www.hockey-reference.com/teams/SJS/2027.html" },
   wikiSeason:   { name: "Wikipedia · 2026-27 Sharks season", url: "https://en.wikipedia.org/wiki/2026%E2%80%9327_San_Jose_Sharks_season" },
   espnCelebrini:{ name: "ESPN · Celebrini 5yr/$94M", url: "https://www.espn.com/nhl/story/_/id/49480184/sharks-sign-macklin-celebrini-five-year-94m-extension" },
@@ -86,6 +86,14 @@ export const SOURCES = {
   cbsSherwoodDec4: { name: "CBS · Sherwood activated off IR (Dec 4)", url: "https://www.cbssports.com/fantasy/hockey/news/sharks-kiefer-sherwood-activated-off-injured-reserve/" },
   cbsMarchmentDec6: { name: "CBS · Marchment late scratch (Dec 6)", url: "https://www.cbssports.com/fantasy/hockey/news/sharks-mason-marchment-late-scratch-sunday/" },
   phrDec7:      { name: "Pro Hockey Rumors · injury notes, Marchment (Dec 7)", url: "https://www.prohockeyrumors.com/2026/12/injury-notes-canadiens-marchment-gustafsson-lapierre.html" },
+  nhlBoxDec11:  { name: "NHL.com boxscore · LA at SJ (Dec 11)", url: "https://api-web.nhle.com/v1/gamecenter/2026020513/boxscore" },
+  nhlBoxDec9:   { name: "NHL.com boxscore · SJ at LA (Dec 9)", url: "https://api-web.nhle.com/v1/gamecenter/2026020498/boxscore" },
+  nhlBoxDec8:   { name: "NHL.com boxscore · SEA at SJ (Dec 8)", url: "https://api-web.nhle.com/v1/gamecenter/2026020495/boxscore" },
+  ppDepth:      { name: "PuckPedia · Sharks depth chart / cap overview (Dec 14)", url: "https://puckpedia.com/team/san-jose-sharks/depth-chart" },
+  phrSharks:    { name: "Pro Hockey Rumors · Sharks feed (Dec 14)", url: "https://www.prohockeyrumors.com/san-jose-sharks" },
+  phrChernyDec11: { name: "Pro Hockey Rumors · Chernyshov could practice (Dec 11)", url: "https://www.prohockeyrumors.com/san-jose-sharks" },
+  phrKeyserDec13: { name: "Pro Hockey Rumors · Sharks waive Keyser (Dec 13)", url: "https://www.prohockeyrumors.com/san-jose-sharks" },
+  rotowireChernyDec14: { name: "RotoWire · Chernyshov out Dec 14, travels on road trip", url: "https://www.rotowire.com/hockey/headlines/igor-chernyshov-injury-set-to-travel-with-team-603662" },
   research:     { name: "P071 research audit (Dec 1, 2026)", url: null },
 };
 
@@ -134,7 +142,7 @@ export const DEAD = {
 /** Published team cap hit for the current season — used to reconcile the model. */
 export const PUBLISHED_2026 = [
   { src: "capwages",  capHit: 96.073279, space: 7.926721 },
-  { src: "puckpedia", capHit: 102.839305, space: 2.444397 },
+  { src: "puckpedia", capHit: 101.339305, space: 2.652889 },
 ];
 
 /**
@@ -143,8 +151,8 @@ export const PUBLISHED_2026 = [
  */
 export const DISCREPANCIES = [
   { status: "open", topic: "Team cap hit 26-27",
-    detail: "CapWages $96,073,279 vs PuckPedia/SJHN $102,839,305. Every player cap hit agrees: PuckPedia's forwards $52.24M + defense $32.30M + goalies $5.00M = $89.54M, the model's signed total. The whole $6.77M gap is in PuckPedia's dead-cap line ($13.30M vs CapWages' $6.53M, which itemizes Karlsson, Hertl, Jones, Vlasic and bonus overage). PuckPedia's team page does not itemize the extra. Model follows CapWages.",
-    src: ["capwages", "sjhnCap", "puckpedia"] },
+    detail: "CapWages $96,073,279 (last opened Dec 1) vs PuckPedia annual cap hit $101,339,305 (Dec 14; was $102,839,305). Player cap hits agree (PuckPedia forwards $52,240,001). PuckPedia now itemizes its charges: Jones $1,666,667, Vlasic $1,166,667, bonus overage $813,694, Karlsson $1.5M and Hertl $1,387,500 retained — the same five lines CapWages carries ($6.53M) — plus a $6,316,026 'performance bonus cushion' CapWages does not count. That cushion is the gap. Model follows CapWages; CapWages could not be reopened Dec 7 or Dec 14.",
+    src: ["capwages", "sjhnCap", "puckpedia", "ppDepth"] },
   { status: "open", topic: "ELC cap hits above posted maximums",
     detail: "Both trackers list Stenberg at $1,075,000 and Pohlkamp, Sinn and Gasseau at $1,050,000; the MOU caps 2026-draft ELC compensation at $1M. Misa's 2025 ELC ($986,250) also sits above its $975K max. The model uses the agreed tracker figures; why they exceed the max is not explained by any source opened.",
     src: ["sjhnCap", "ppMouElc", "cwMou"] },

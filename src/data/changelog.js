@@ -1,5 +1,12 @@
 /** Product changelog shown in Notes. Newest first. */
 export const CHANGELOG = [
+  { v: "v3.1.6", date: "Dec 14, 2026", items: [
+    "Weekly data refresh. Stats and record: 15-18-3 after 36 (5-2 win vs LA Dec 11). Next: VAN at home Dec 14.",
+    "26-27 lineup is now Dec 11 vs LA: Marchment back on L3 with Misa and Sherwood; Goodrow-Ostapchuk-Lund L4; Nedeljkovic started. Dellandrea and Gaudette out of the lineup (reason not confirmed).",
+    "26-27 units from DFO Dec 12: Marchment on PP2 for Gaudette; Goodrow on PK2 for Dellandrea.",
+    "Marchment's injury flag cleared. Chernyshov still on IR, out Dec 14, travels on the road trip.",
+    "Keyser waived Dec 13. PuckPedia cap gap with CapWages traced to a $6.3M performance bonus cushion.",
+  ] },
   { v: "v3.1.5", date: "Dec 7, 2026", items: [
     "Weekly data refresh. Stats and record: 13-17-3 after 33 (2-3 OT loss at Pittsburgh Dec 6). Next: SEA at home Dec 8.",
     "26-27 lineup is now Dec 6 at Pittsburgh: Smith up to L1 with Stenberg and Celebrini; Toffoli-Wennberg-Graf L2; Lund-Misa-Sherwood L3; Goodrow-Dellandrea-Gaudette L4; Dickinson back on D2 with Trouba. Marchment (lower body, day-to-day), Ostapchuk and Allan out.",

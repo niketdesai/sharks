@@ -11,7 +11,7 @@ export const PROJECT = {
   description: "Sharks roster, contracts, cap and pipeline — the Celebrini window, 26-27 through 31-32",
   entity: "ENDD I, LLC",
   passcode: "sharks",
-  version: "v3.1.5-261207",
+  version: "v3.1.6-261214",
   accent: "#008C96",
   accentName: "teal",
   repoName: "sharks",

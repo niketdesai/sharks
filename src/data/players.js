@@ -49,11 +49,11 @@ const P = {
     src: ["hrRoster", "puckpedia", "capwages", "wikiStenberg", "ppMouElc"],
   },
   chernyshov: {
-    name: "Igor Chernyshov", born: "2005-11-30", pos: "LW", shoots: "R", group: "nhl", injury: "IR since Oct 28 · upper body · projected back Dec 8",
+    name: "Igor Chernyshov", born: "2005-11-30", pos: "LW", shoots: "R", group: "nhl", injury: "IR since Oct 28 · upper body · out Dec 14 vs VAN; travels on the Dec 16–22 road trip",
     draft: "2024 · R2 #33",
     contracts: [ { type: "ELC", start: 2025, end: 2027, aav: 0.945417, expiry: "RFA", signed: "2024-07-31", note: "3yr/$2.925M. Slid in 2024-25." } ],
     proj: [ { start: 2028, years: 5, aav: 4.0, basis: "Graf $4.25M is the in-house middle-six anchor." } ],
-    src: ["hrRoster", "capwagesCherny", "insideTheRinkDec1"],
+    src: ["hrRoster", "capwagesCherny", "insideTheRinkDec1", "rotowireChernyDec14", "phrChernyDec11", "puckpedia"],
   },
   graf: {
     name: "Collin Graf", born: "2002-09-21", pos: "RW", shoots: "R", group: "nhl",
@@ -62,11 +62,11 @@ const P = {
     src: ["hrRoster", "capwages"],
   },
   marchment: {
-    name: "Mason Marchment", born: "1995-06-18", pos: "LW", shoots: "L", group: "nhl", injury: "Day-to-day · lower body · late scratch Dec 6",
+    name: "Mason Marchment", born: "1995-06-18", pos: "LW", shoots: "L", group: "nhl",
     acquired: "UFA signing, Jul 1, 2026",
     contracts: [ { type: "STD", start: 2026, end: 2030, aav: 6.75, expiry: "UFA", signed: "2026-07-01",
       note: "5yr/$33.75M. Full NTC through 27-28; M-NTC 16/13/13 teams after." } ],
-    src: ["hrRoster", "nhlMarchment", "nbcFA", "capwages", "cbsMarchmentDec6", "phrDec7"],
+    src: ["hrRoster", "nhlMarchment", "nbcFA", "capwages", "cbsMarchmentDec6", "phrDec7", "nhlBoxDec11"],
   },
   toffoli: {
     name: "Tyler Toffoli", born: "1992-04-24", pos: "RW", shoots: "R", group: "nhl",
