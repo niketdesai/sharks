@@ -1,5 +1,12 @@
 /** Product changelog shown in Notes. Newest first. */
 export const CHANGELOG = [
+  { v: "v3.1.7", date: "Dec 21, 2026", items: [
+    "Weekly data refresh. Stats and record: 18-18-3 after 39 (2-1 win at Vancouver Dec 19). Next: at SEA Dec 22.",
+    "26-27 lineup is now Dec 19 at VAN: skaters unchanged from Dec 11. Askarov hurt 3:41 in (hand), placed on IR Dec 20; Comrie recalled from AHL San Jose and backs up Nedeljkovic.",
+    "Comrie added: 2yr / $2.3M ($1.15M AAV, UFA 2028). 26-27 cap space $9.0M → $7.8M.",
+    "26-27 units from DFO Dec 20: Smith up to PP1, Toffoli to PP2. Smith now matches your plan (L1 + PP1).",
+    "Chernyshov still on IR. Gaudette dressed Dec 14 for Toffoli (illness); Dellandrea dressed Dec 16. PuckPedia team cap hit now $102,448,958.",
+  ] },
   { v: "v3.1.6", date: "Dec 14, 2026", items: [
     "Weekly data refresh. Stats and record: 15-18-3 after 36 (5-2 win vs LA Dec 11). Next: VAN at home Dec 14.",
     "26-27 lineup is now Dec 11 vs LA: Marchment back on L3 with Misa and Sherwood; Goodrow-Ostapchuk-Lund L4; Nedeljkovic started. Dellandrea and Gaudette out of the lineup (reason not confirmed).",

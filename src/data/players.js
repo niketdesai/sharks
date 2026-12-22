@@ -49,11 +49,11 @@ const P = {
     src: ["hrRoster", "puckpedia", "capwages", "wikiStenberg", "ppMouElc"],
   },
   chernyshov: {
-    name: "Igor Chernyshov", born: "2005-11-30", pos: "LW", shoots: "R", group: "nhl", injury: "IR since Oct 28 · upper body · out Dec 14 vs VAN; travels on the Dec 16–22 road trip",
+    name: "Igor Chernyshov", born: "2005-11-30", pos: "LW", shoots: "R", group: "nhl", injury: "IR since Oct 28 · upper body · did not dress Dec 14–19; still on DFO and PuckPedia IR lists Dec 20",
     draft: "2024 · R2 #33",
     contracts: [ { type: "ELC", start: 2025, end: 2027, aav: 0.945417, expiry: "RFA", signed: "2024-07-31", note: "3yr/$2.925M. Slid in 2024-25." } ],
     proj: [ { start: 2028, years: 5, aav: 4.0, basis: "Graf $4.25M is the in-house middle-six anchor." } ],
-    src: ["hrRoster", "capwagesCherny", "insideTheRinkDec1", "rotowireChernyDec14", "phrChernyDec11", "puckpedia"],
+    src: ["hrRoster", "capwagesCherny", "insideTheRinkDec1", "rotowireChernyDec14", "phrChernyDec11", "puckpedia", "dfoLines", "ppDepth"],
   },
   graf: {
     name: "Collin Graf", born: "2002-09-21", pos: "RW", shoots: "R", group: "nhl",
@@ -178,18 +178,23 @@ const P = {
 
   // ───────────── GOALIES ─────────────
   askarov: {
-    name: "Yaroslav Askarov", born: "2002-06-16", pos: "G", shoots: "R", group: "nhl",
+    name: "Yaroslav Askarov", born: "2002-06-16", pos: "G", shoots: "R", group: "nhl", injury: "IR Dec 20 · hand · hurt 3:41 into Dec 19 at VAN; eligible to return Dec 28 at WPG, could be longer",
     contracts: [ { type: "STD", start: 2025, end: 2026, aav: 2.0, expiry: "RFA", note: "2yr bridge." } ],
     proj: [
       { start: 2027, years: 3, aav: 5.0, basis: "Bridge. .889 sv% through Nov 25 argues bridge ($4–5.5M)." },
       { start: 2030, years: 5, aav: 7.5, basis: "Long-term starter. Dustin Wolf $7.5M×7." },
     ],
-    src: ["hrRoster", "capwagesAskarov", "wikiAskarov"],
+    src: ["hrRoster", "capwagesAskarov", "wikiAskarov", "phrAskarovDec20", "ppDepth"],
   },
   nedeljkovic: {
     name: "Alex Nedeljkovic", born: "1996-01-07", pos: "G", shoots: "L", group: "nhl",
     contracts: [ { type: "STD", start: 2026, end: 2027, aav: 3.0, expiry: "UFA" } ],
     src: ["hrRoster", "capwages"],
+  },
+  comrie: {
+    name: "Eric Comrie", born: "1995-07-06", pos: "G", shoots: "L", group: "nhl",
+    contracts: [ { type: "STD", start: 2026, end: 2027, aav: 1.15, expiry: "UFA", signed: "2026-07-01", note: "2yr/$2.3M. Recalled from AHL San Jose Dec 20 when Askarov went to IR." } ],
+    src: ["nhlComrie", "ppComrie", "wikiComrie", "phrAskarovDec20"],
   },
 
   // ───────────── PROSPECTS (signed, in the system) ─────────────

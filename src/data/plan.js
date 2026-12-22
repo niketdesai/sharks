@@ -1,7 +1,7 @@
 /**
  * Season plan — WHO plays WHERE, and in what role.
  *
- * 26-27 is the ACTUAL lineup (Dec 11, 2026 vs Los Angeles; DFO Dec 12 for line slots and units).
+ * 26-27 is the ACTUAL lineup (Dec 19, 2026 at Vancouver; DFO Dec 20 for line slots and units).
  * 27-28 onward is Niket's PLAN. Edit in the app (Edit plan) or here.
  *
  * Slot entries: a player key, or "tbd:<pos>:<estimated $M>" for an open slot.
@@ -15,7 +15,7 @@ export const SEASONS = [2026, 2027, 2028, 2029, 2030, 2031];
 const REC = `${STATS.record.w}-${STATS.record.l}-${STATS.record.ot}`;
 
 export const SEASON_META = {
-  2026: { kind: "actual", phase: "Wild-card race", note: `Actual lineup · Dec 11 vs LA · ${REC} after ${STATS.record.gp}`, src: ["nhlBoxDec11", "dfoLines", "nhlApi"] },
+  2026: { kind: "actual", phase: "Wild-card race", note: `Actual lineup · Dec 19 at VAN · ${REC} after ${STATS.record.gp}`, src: ["nhlBoxDec19", "dfoLines", "nhlApi"] },
   2027: { kind: "plan",   phase: "Playoff push",   note: "Celebrini $18.8M starts. Smith + Askarov RFA decisions." },
   2028: { kind: "plan",   phase: "WCF run",       note: "Misa, Dickinson, Chernyshov second contracts start." },
   2029: { kind: "plan",   phase: "Cup run",       note: "Last year of Nurse + Trouba. Stenberg second contract." },
@@ -32,9 +32,9 @@ export const BASE_PLAN = {
     D1: ["nurse", "kesselring"],
     D2: ["dickinson", "trouba"],
     D3: ["orlov", "cagnoni"],
-    G:  ["nedeljkovic", "askarov"],
+    G:  ["nedeljkovic", "comrie"],
     X:  ["dellandrea", "gaudette", "allan"],
-    IR: ["chernyshov", "couture"],
+    IR: ["chernyshov", "askarov", "couture"],
   },
   2027: {
     L1: ["chernyshov", "celebrini", "smith"],
@@ -101,7 +101,7 @@ export const BASE_PLAN = {
 /**
  * Roles by season. C/A = leadership, PP1/PP2 = power play, PK1/PK2 = penalty kill.
  * GOAT is Niket's franchise-cornerstone mark.
- * 26-27 roles: C/A from the team (Sep 25/30); PP/PK units from DFO (Dec 7, from the Dec 6 game), the latest published. Later seasons follow Niket's standing notes:
+ * 26-27 roles: C/A from the team (Sep 25/30); PP/PK units from DFO (Dec 20), the latest published. Later seasons follow Niket's standing notes:
  * Celebrini C + PP1 always · Wennberg A + PK1 every year he's here · Graf PK1 ·
  * Sherwood PK2 · Misa PP2 · Smith PP1 (plan) · Dickinson PP1 from 27-28 ·
  * Chernyshov PP1 from 28-29, never PK · Pohlkamp PP2 from 27-28.
@@ -109,8 +109,8 @@ export const BASE_PLAN = {
 const r = (tags) => tags;
 export const ROLES = {
   2026: {
-    celebrini: r(["C", "PP1", "GOAT"]), stenberg: ["PP1"], wennberg: ["A", "PP1", "PK1"], toffoli: ["A", "PP1"], cagnoni: ["PP1"],
-    sherwood: ["PP2", "PK2"], misa: ["PP2"], marchment: ["PP2"], orlov: ["PP2"], smith: ["PP2"],
+    celebrini: r(["C", "PP1", "GOAT"]), stenberg: ["PP1"], wennberg: ["A", "PP1", "PK1"], smith: ["PP1"], cagnoni: ["PP1"],
+    sherwood: ["PP2", "PK2"], misa: ["PP2"], marchment: ["PP2"], orlov: ["PP2"], toffoli: ["A", "PP2"],
     goodrow: ["A", "PK2"], nurse: ["A", "PK1"], trouba: ["PK1"], graf: ["PK1"],
     dickinson: ["PK2"], kesselring: ["PK2"],
   },
@@ -151,11 +151,11 @@ export const ROLES = {
 export const PLAN_NOTES = [
   { season: 2028, key: "ravensbergen", level: "conflict", text: "Your plan: G2 in 28-29. Research ETA is 29-30 or later (Michigan State, NCAA)." },
   { season: 2029, key: "graf", level: "conflict", text: "Your note: Graf on L2 from 26-27 on. Stenberg's arrival gives 5 top-six wings for 4 spots; Graf moved to L3 here." },
-  { season: 2026, key: "smith", level: "info", text: "Your plan has Smith L1 + PP1. Dec 11 vs LA: L1 with Stenberg and Celebrini (matches the plan); DFO (Dec 12) still has him on PP2." },
+  { season: 2026, key: "smith", level: "info", text: "Your plan has Smith L1 + PP1. Dec 19 at VAN: L1 with Stenberg and Celebrini, and DFO (Dec 20) now has him on PP1 for Toffoli. Real life matches the plan." },
   { season: 2026, key: "pohlkamp", level: "info", text: "Reassigned to AHL San Jose Dec 4 when Sherwood came off IR. Off the 26-27 NHL rows; plan placements from 27-28 unchanged." },
-  { season: 2026, key: "marchment", level: "info", text: "Back from the lower-body injury Dec 9 at LA; L3 LW with Misa and Sherwood and on PP2 Dec 11." },
-  { season: 2026, key: "dellandrea", level: "info", text: "Out of the lineup Dec 8, 9 and 11; Ostapchuk centers L4. No source opened gives a reason; not on DFO's or PuckPedia's injury list." },
-  { season: 2026, key: "gaudette", level: "info", text: "Dressed Dec 8, out Dec 9 and 11 (Lund to L4 RW). No source opened gives a reason." },
-  { season: 2026, key: "chernyshov", level: "info", text: "Skating; ruled out Dec 14 vs VAN but travels on the Dec 16–22 road trip (RotoWire, Dec 14). Return date not confirmed." },
+  { season: 2026, key: "dellandrea", level: "info", text: "Dressed Dec 16 at VGK (Lund out); scratched Dec 8–14 and Dec 19. No source opened gives a reason; not on DFO's or PuckPedia's injury list." },
+  { season: 2026, key: "gaudette", level: "info", text: "Dressed Dec 14 vs VAN in place of Toffoli (illness, PHR Dec 14); out Dec 16 and 19." },
+  { season: 2026, key: "chernyshov", level: "info", text: "Still on IR (DFO and PuckPedia, Dec 20); did not dress Dec 14, 16 or 19. Return date not confirmed." },
+  { season: 2026, key: "askarov", level: "info", text: "IR Dec 20 (hand) after leaving Dec 19 at VAN 3:41 in. Comrie recalled from AHL San Jose; Nedeljkovic starts. Eligible to return Dec 28 at WPG (PHR Dec 20). Plan placements from 27-28 unchanged." },
   { season: 2028, key: "marchment", level: "info", text: "$6.75M on L4. His full NTC ends after 27-28; 16-team M-NTC in 28-29." },
 ];
