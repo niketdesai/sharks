@@ -1,5 +1,12 @@
 /** Product changelog shown in Notes. Newest first. */
 export const CHANGELOG = [
+  { v: "v3.1.8", date: "Dec 28, 2026", items: [
+    "Weekly data refresh. Stats and record: 20-18-3 after 41 (4-3 SO win vs Vegas Dec 26). Dec 28 at WPG was in progress when this ran.",
+    "26-27 lineup is now Dec 28 at WPG: Toffoli-Wennberg-Sherwood L2, Marchment-Gaudette-Graf L3, Goodrow-Dellandrea-Lund L4; D pairs Nurse-Cagnoni and Orlov-Kesselring per DFO (Dec 27).",
+    "Misa day-to-day (upper body, hurt Dec 22 at SEA) and moved to Extras. Ostapchuk to IR Dec 28 (lower body). Patrick Giles recalled and added: 2yr / $1.75M two-way ($875K AAV, UFA 2028).",
+    "Chernyshov activated off IR and sent to AHL San Jose Dec 28; off the 26-27 NHL rows. Musty loaned to AHL San Jose. Askarov still on IR. 26-27 cap space $7.8M → $7.9M.",
+    "26-27 units from DFO Dec 27: Gaudette on PP2 for Misa. PuckPedia team cap hit now $102,370,208.",
+  ] },
   { v: "v3.1.7", date: "Dec 21, 2026", items: [
     "Weekly data refresh. Stats and record: 18-18-3 after 39 (2-1 win at Vancouver Dec 19). Next: at SEA Dec 22.",
     "26-27 lineup is now Dec 19 at VAN: skaters unchanged from Dec 11. Askarov hurt 3:41 in (hand), placed on IR Dec 20; Comrie recalled from AHL San Jose and backs up Nedeljkovic.",

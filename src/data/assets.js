@@ -112,5 +112,6 @@ export const MOVES = [
   { date: "2026-12-04", type: "roster", text: "Sherwood activated off IR; Pohlkamp reassigned to AHL San Jose." },
   { date: "2026-12-13", type: "roster", text: "G Kyle Keyser (non-roster IR since September, upper body) placed on waivers." },
   { date: "2026-12-20", type: "roster", text: "Askarov to IR (hand); G Eric Comrie recalled from AHL San Jose." },
+  { date: "2026-12-28", type: "roster", text: "Ostapchuk to IR (lower body); F Patrick Giles recalled; Chernyshov activated off IR and sent to AHL San Jose; Musty loaned to AHL San Jose." },
 ];
-export const MOVES_SRC = ["nhlTrades", "nhlEklund", "scoreEklund", "nbcFA", "espnTx", "cbsTx", "phrNov26", "phrDec4", "phrKeyserDec13", "phrAskarovDec20", "wiki2026Draft"];
+export const MOVES_SRC = ["nhlTrades", "nhlEklund", "scoreEklund", "nbcFA", "espnTx", "cbsTx", "phrNov26", "phrDec4", "phrKeyserDec13", "phrAskarovDec20", "ppDepth", "nhlRosterDec28", "wiki2026Draft"];

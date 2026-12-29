@@ -35,11 +35,11 @@ const P = {
     src: ["hrRoster", "capwagesSmith", "cbsSmith", "fourthSmith"],
   },
   misa: {
-    name: "Michael Misa", born: "2007-02-16", pos: "C", shoots: "L", group: "nhl",
+    name: "Michael Misa", born: "2007-02-16", pos: "C", shoots: "L", group: "nhl", injury: "Day-to-day · upper body · hurt Dec 22 at SEA; out Dec 26 and 28",
     draft: "2025 · R1 #2",
     contracts: [ { type: "ELC", start: 2025, end: 2027, aav: 0.98625, expiry: "RFA", note: "Up to $3.25M bonuses. Waiver-exempt." } ],
     proj: [ { start: 2028, years: 7, aav: 12.0, basis: "Fantilli/Gauthier band, discounted until production is established." } ],
-    src: ["hrRoster", "capwages"],
+    src: ["hrRoster", "capwages", "thnMisaDec23", "dfoStenbergDec26", "ppDepth", "nhlBoxDec22"],
   },
   stenberg: {
     name: "Ivar Stenberg", born: "2007-09-30", pos: "LW", shoots: "L", group: "nhl",
@@ -49,11 +49,11 @@ const P = {
     src: ["hrRoster", "puckpedia", "capwages", "wikiStenberg", "ppMouElc"],
   },
   chernyshov: {
-    name: "Igor Chernyshov", born: "2005-11-30", pos: "LW", shoots: "R", group: "nhl", injury: "IR since Oct 28 · upper body · did not dress Dec 14–19; still on DFO and PuckPedia IR lists Dec 20",
+    name: "Igor Chernyshov", born: "2005-11-30", pos: "LW", shoots: "R", group: "nhl", note: "Off IR and assigned to AHL San Jose Dec 28 (PuckPedia).",
     draft: "2024 · R2 #33",
     contracts: [ { type: "ELC", start: 2025, end: 2027, aav: 0.945417, expiry: "RFA", signed: "2024-07-31", note: "3yr/$2.925M. Slid in 2024-25." } ],
     proj: [ { start: 2028, years: 5, aav: 4.0, basis: "Graf $4.25M is the in-house middle-six anchor." } ],
-    src: ["hrRoster", "capwagesCherny", "insideTheRinkDec1", "rotowireChernyDec14", "phrChernyDec11", "puckpedia", "dfoLines", "ppDepth"],
+    src: ["hrRoster", "capwagesCherny", "insideTheRinkDec1", "rotowireChernyDec14", "phrChernyDec11", "puckpedia", "dfoLines", "ppDepth", "nhlRosterDec28"],
   },
   graf: {
     name: "Collin Graf", born: "2002-09-21", pos: "RW", shoots: "R", group: "nhl",
@@ -94,9 +94,9 @@ const P = {
     src: ["hrRoster", "capwages"],
   },
   ostapchuk: {
-    name: "Zack Ostapchuk", born: "2003-05-29", pos: "C", shoots: "L", group: "nhl",
+    name: "Zack Ostapchuk", born: "2003-05-29", pos: "C", shoots: "L", group: "nhl", injury: "IR Dec 28 · lower body (PuckPedia); played Dec 26, out Dec 28",
     contracts: [ { type: "STD", start: 2026, end: 2029, aav: 2.35, expiry: "UFA", signed: "2026-06-27" } ],
-    src: ["hrRoster", "capwages"],
+    src: ["hrRoster", "capwages", "ppDepth", "nhlBoxDec28"],
   },
   gaudette: {
     name: "Adam Gaudette", born: "1996-10-03", pos: "RW", shoots: "R", group: "nhl",
@@ -114,6 +114,11 @@ const P = {
     contracts: [ { type: "ELC", start: 2024, end: 2026, aav: 0.941667, expiry: "RFA", note: "Games-played bonus." } ],
     proj: [ { start: 2027, years: 2, aav: 1.0, basis: "Depth RFA near league minimum." } ],
     src: ["hrRoster", "capwages"],
+  },
+  giles: {
+    name: "Patrick Giles", born: "2000-01-03", pos: "RW", shoots: "R", group: "nhl",
+    contracts: [ { type: "STD", start: 2026, end: 2027, aav: 0.875, expiry: "UFA", signed: "2026-05-05", note: "2yr/$1.75M two-way. Recalled from AHL San Jose Dec 28 when Ostapchuk went to IR." } ],
+    src: ["phrGiles", "ppGiles", "nhlGiles", "nhlRosterDec28", "ppDepth"],
   },
   couture: {
     name: "Logan Couture", born: "1989-03-28", pos: "C", shoots: "L", group: "nhl", injury: "IR · retired Apr 2025, listed active to finish the deal",
@@ -178,13 +183,13 @@ const P = {
 
   // ───────────── GOALIES ─────────────
   askarov: {
-    name: "Yaroslav Askarov", born: "2002-06-16", pos: "G", shoots: "R", group: "nhl", injury: "IR Dec 20 · hand · hurt 3:41 into Dec 19 at VAN; eligible to return Dec 28 at WPG, could be longer",
+    name: "Yaroslav Askarov", born: "2002-06-16", pos: "G", shoots: "R", group: "nhl", injury: "IR Dec 20 · hand · week-to-week (DFO Dec 26); PuckPedia lists day-to-day (Dec 28); did not dress Dec 22–28",
     contracts: [ { type: "STD", start: 2025, end: 2026, aav: 2.0, expiry: "RFA", note: "2yr bridge." } ],
     proj: [
       { start: 2027, years: 3, aav: 5.0, basis: "Bridge. .889 sv% through Nov 25 argues bridge ($4–5.5M)." },
       { start: 2030, years: 5, aav: 7.5, basis: "Long-term starter. Dustin Wolf $7.5M×7." },
     ],
-    src: ["hrRoster", "capwagesAskarov", "wikiAskarov", "phrAskarovDec20", "ppDepth"],
+    src: ["hrRoster", "capwagesAskarov", "wikiAskarov", "phrAskarovDec20", "ppDepth", "dfoStenbergDec26", "nhlBoxDec28"],
   },
   nedeljkovic: {
     name: "Alex Nedeljkovic", born: "1996-01-07", pos: "G", shoots: "L", group: "nhl",
@@ -199,11 +204,11 @@ const P = {
 
   // ───────────── PROSPECTS (signed, in the system) ─────────────
   musty: {
-    name: "Quentin Musty", born: "2005-07-06", pos: "LW", shoots: "L", group: "prospect", injury: "IR · upper body · projected back Jan 1",
+    name: "Quentin Musty", born: "2005-07-06", pos: "LW", shoots: "L", group: "prospect",
     draft: "2023 · R1", team: "San Jose (AHL)", epRank: 158,
     contracts: [ { type: "ELC", start: 2025, end: 2027, aav: 0.909167, expiry: "RFA" } ],
     proj: [ { start: 2028, years: 2, aav: 1.5, basis: "Bridge." }, { start: 2030, years: 4, aav: 4.0, basis: "Top-six RW if he earns L2." } ],
-    note: "45 pts in 61 AHL GP last season.",
+    note: "45 pts in 61 AHL GP last season. Off IR: loaned to AHL San Jose Dec 28 (PuckPedia); DFO still listed him IR Dec 27.",
     src: ["hrRoster", "capwages", "epRanks", "insideTheRinkDec1"],
   },
   bystedt: {
